@@ -1,0 +1,47 @@
+{
+  "name": "SaaS Metrics Pitch Deck",
+  "slug": "saas-metrics",
+  "category": "pitch-deck",
+  "description": "Six-slide 16:9 metrics deck for SaaS investor updates: KPI snapshot, growth chart, cohort retention table, unit economics and roadmap. Graph-paper art direction.",
+  "author": "Nishchay Gupta",
+  "license": "MIT",
+  "licenseConfirmed": true,
+  "sampleData": {
+    "fictional": true,
+    "label": "Fictional sample data throughout; replace before real use."
+  },
+  "preview": {
+    "path": "index.html",
+    "slides": 6
+  },
+  "accessibility": {
+    "notes": "KPI deltas stated in words, chart points labelled and described for screen readers, retention as a captioned table, tabular numerals throughout, print stylesheet one slide per landscape page.",
+    "contrastPairs": [
+      {
+        "foreground": "#141414",
+        "background": "#FFFFFF",
+        "ratio": 18.42,
+        "use": "Body text on white"
+      },
+      {
+        "foreground": "#C73E1D",
+        "background": "#FFFFFF",
+        "ratio": 5.08,
+        "use": "Accent figures on white"
+      },
+      {
+        "foreground": "#595959",
+        "background": "#FFFFFF",
+        "ratio": 7.0,
+        "use": "Secondary text on white"
+      }
+    ]
+  },
+  "tags": [
+    "saas",
+    "metrics",
+    "investor-update",
+    "16-9"
+  ],
+  "version": "1.0.0"
+}

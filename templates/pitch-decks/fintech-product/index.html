@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fintech Product Pitch Deck - PitchKit Open</title>
+<meta name="description" content="Accessible HTML/CSS pitch-deck template for a fintech product. Fictional sample data.">
+<link rel="stylesheet" href="../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<style>
+  /* Art direction: ledger-dark. Deep green-black slides, cream type,
+     mint used sparingly for figures that matter, hairline rules like
+     ruled account paper. Contrast: cream on deep 14.79:1, mint on
+     deep 11.08:1, muted on deep 10.06:1, teal on cream 5.61:1. */
+  :root {
+    --deep: #0C1F22;
+    --cream: #F2EFE6;
+    --mint: #7FE3C3;
+    --teal: #0B6B57;
+    --muted-on-deep: #B9CBC6;
+    --rule-on-deep: #2A4448;
+    --rule-on-cream: #D5CDB8;
+    --accent: var(--teal);
+  }
+  body { background: #E7E2D2; color: var(--cream); }
+  .sample-banner { color: #3E3A2E; }
+  .slide { background: var(--deep); }
+  .slide--light { background: var(--cream); color: var(--deep); }
+  .slide--light .kicker, .slide--light .folio { color: var(--teal); }
+  .kicker { color: var(--mint); }
+  .folio { color: var(--muted-on-deep); }
+  .rule { border: 0; border-top: 1px solid var(--rule-on-deep); margin: 0; }
+  .slide--light .rule { border-top-color: var(--rule-on-cream); }
+
+  .cover { justify-content: flex-end; }
+  .cover__mark {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: var(--space-3);
+    margin-bottom: auto;
+  }
+  .cover__mark::before {
+    content: ""; width: 2.25rem; height: 0.65rem;
+    background: var(--mint); border-radius: 2px;
+  }
+  .cover h1 { max-width: 13ch; font-weight: 650; }
+  .cover .lede { color: var(--muted-on-deep); max-width: 46ch; margin-top: var(--space-5); }
+
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(var(--space-4), 3vw, var(--space-8)); }
+  .cols--2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 44rem) { .cols, .cols--2 { grid-template-columns: 1fr; } }
+
+  .stat { border-top: 2px solid var(--mint); padding-top: var(--space-4); }
+  .slide--light .stat { border-top-color: var(--teal); }
+  .stat__value {
+    font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 650;
+    letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1;
+  }
+  .stat__label { color: var(--muted-on-deep); margin-top: var(--space-2); font-size: var(--text-sm); }
+  .slide--light .stat__label { color: #3E4A47; }
+
+  .steps { display: grid; gap: 0; }
+  .step {
+    display: grid; grid-template-columns: 4.5rem 1fr 1.4fr; gap: var(--space-5);
+    padding: var(--space-4) 0; border-top: 1px solid var(--rule-on-cream);
+    align-items: baseline;
+  }
+  .step__no { font-family: var(--font-mono); color: var(--teal); font-size: var(--text-sm); }
+  .step h3 { margin: 0; font-size: var(--text-lg); }
+  .step p { color: #3E4A47; }
+  @media (max-width: 44rem) { .step { grid-template-columns: 3rem 1fr; } .step p { grid-column: 2; } }
+
+  .chart { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(var(--space-5), 3vw, var(--space-10)); align-items: end; }
+  @media (max-width: 44rem) { .chart { grid-template-columns: 1fr; } }
+  .chart figcaption { color: var(--muted-on-deep); font-size: var(--text-sm); margin-top: var(--space-3); }
+
+  .slide th { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--teal); border-bottom: 2px solid var(--deep); }
+  .slide td { border-bottom: 1px solid var(--rule-on-cream); }
+  .slide tr.total td { font-weight: 700; border-bottom: 0; }
+
+  .ask { font-size: clamp(3rem, 8vw, 6rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--mint); font-variant-numeric: tabular-nums; }
+  .use { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); margin-top: var(--space-8); }
+  @media (max-width: 44rem) { .use { grid-template-columns: 1fr; } }
+  .use div { border-top: 1px solid var(--rule-on-deep); padding-top: var(--space-3); }
+  .use strong { display: block; font-size: var(--text-xl); font-variant-numeric: tabular-nums; }
+  .use span { color: var(--muted-on-deep); font-size: var(--text-sm); }
+
+  @page { size: A4 landscape; margin: 0; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#deck">Skip to slides</a>
+<p class="sample-banner">PitchKit Open template &middot; Fictional sample data throughout &middot; <a href="../../../index.html">Back to gallery</a></p>
+
+<main class="deck" id="deck" aria-label="Fintech product pitch deck template, six slides">
+
+  <!-- 1 / Cover -->
+  <section class="slide cover" aria-labelledby="ft-cover-title">
+    <p class="cover__mark">Northloop Pay <span aria-hidden="true">/</span> Sample company</p>
+    <p class="kicker">Investor presentation &middot; 2026</p>
+    <h1 id="ft-cover-title">Payments that settle before lunch, not next week.</h1>
+    <p class="lede">Northloop Pay is a fictional example company. Replace this line with one sentence that says who you serve and what changes for them.</p>
+    <div class="slide__foot"><span class="folio">Fictional sample data</span><span class="folio">01 / 06</span></div>
+  </section>
+
+  <!-- 2 / Problem -->
+  <section class="slide" aria-labelledby="ft-problem-title">
+    <div class="slide__head">
+      <p class="kicker">The problem</p>
+      <h2 id="ft-problem-title">Small sellers wait days for money they already earned.</h2>
+    </div>
+    <div class="cols">
+      <div class="stat">
+        <p class="stat__value">3&ndash;5 days</p>
+        <p class="stat__label">Typical settlement delay quoted by sample merchants in this fictional example.</p>
+      </div>
+      <div class="stat">
+        <p class="stat__value">41%</p>
+        <p class="stat__label">Of sample sellers said delayed payouts forced short-term borrowing. Illustrative figure only.</p>
+      </div>
+      <div class="stat">
+        <p class="stat__value">2 tools</p>
+        <p class="stat__label">Separate apps for invoicing and payouts, reconciled by hand every Friday.</p>
+      </div>
+    </div>
+    <div class="slide__foot"><span class="folio">Problem &middot; Sample data</span><span class="folio">02 / 06</span></div>
+  </section>
+
+  <!-- 3 / Product -->
+  <section class="slide slide--light" aria-labelledby="ft-product-title">
+    <div class="slide__head">
+      <p class="kicker">The product</p>
+      <h2 id="ft-product-title">One account for invoices, payouts and reconciliation.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step__no">Step 01</span>
+        <h3>Send an invoice</h3>
+        <p>Branded invoice with a payment link. No card machine, no app install for the buyer.</p>
+      </div>
+      <div class="step">
+        <span class="step__no">Step 02</span>
+        <h3>Get paid same day</h3>
+        <p>Funds land in the Northloop balance within hours, with the fee shown before you confirm.</p>
+      </div>
+      <div class="step">
+        <span class="step__no">Step 03</span>
+        <h3>Books close themselves</h3>
+        <p>Every payout is matched to its invoice automatically, ready for your accountant.</p>
+      </div>
+    </div>
+    <div class="slide__foot"><span class="folio">Product &middot; Sample data</span><span class="folio">03 / 06</span></div>
+  </section>
+
+  <!-- 4 / Traction -->
+  <section class="slide" aria-labelledby="ft-traction-title">
+    <div class="slide__head">
+      <p class="kicker">Traction</p>
+      <h2 id="ft-traction-title">Volume is compounding, churn is not.</h2>
+    </div>
+    <div class="chart">
+      <figure style="margin:0">
+        <svg viewBox="0 0 520 240" role="img" aria-label="Bar chart of fictional monthly processed volume rising from 0.4 million in January to 2.1 million in June.">
+          <line x1="0" y1="210" x2="520" y2="210" stroke="#2A4448" stroke-width="1"/>
+          <g fill="#7FE3C3">
+            <rect x="20"  y="170" width="52" height="40"/>
+            <rect x="104" y="150" width="52" height="60"/>
+            <rect x="188" y="128" width="52" height="82"/>
+            <rect x="272" y="104" width="52" height="106"/>
+            <rect x="356" y="76"  width="52" height="134"/>
+            <rect x="440" y="40"  width="52" height="170"/>
+          </g>
+          <g fill="#F2EFE6" font-family="ui-monospace, Menlo, monospace" font-size="15" text-anchor="middle">
+            <text x="46" y="158">0.4</text><text x="130" y="138">0.6</text><text x="214" y="116">0.9</text>
+            <text x="298" y="92">1.2</text><text x="382" y="64">1.6</text><text x="466" y="28">2.1</text>
+          </g>
+          <g fill="#B9CBC6" font-family="ui-monospace, Menlo, monospace" font-size="13" text-anchor="middle">
+            <text x="46" y="232">JAN</text><text x="130" y="232">FEB</text><text x="214" y="232">MAR</text>
+            <text x="298" y="232">APR</text><text x="382" y="232">MAY</text><text x="466" y="232">JUN</text>
+          </g>
+        </svg>
+        <figcaption>Monthly processed volume, fictional millions. Replace with your audited figures and keep the axis honest.</figcaption>
+      </figure>
+      <div class="cols" style="grid-template-columns:1fr; gap: var(--space-6)">
+        <div class="stat"><p class="stat__value">4,800</p><p class="stat__label">Active sample merchants</p></div>
+        <div class="stat"><p class="stat__value">1.1%</p><p class="stat__label">Monthly logo churn, sample</p></div>
+      </div>
+    </div>
+    <div class="slide__foot"><span class="folio">Traction &middot; Sample data</span><span class="folio">04 / 06</span></div>
+  </section>
+
+  <!-- 5 / Business model -->
+  <section class="slide slide--light" aria-labelledby="ft-model-title">
+    <div class="slide__head">
+      <p class="kicker">Business model</p>
+      <h2 id="ft-model-title">We earn when sellers earn. Nothing hidden.</h2>
+    </div>
+    <table>
+      <caption class="sr-only">Fictional sample pricing for Northloop Pay plans</caption>
+      <thead>
+        <tr><th scope="col">Plan</th><th scope="col">Who it fits</th><th scope="col" class="num">Fee per payout</th><th scope="col" class="num">Monthly</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Starter</strong></td><td>Solo sellers, first invoices</td><td class="num">1.9%</td><td class="num">Free</td></tr>
+        <tr><td><strong>Growth</strong></td><td>Shops with weekly volume</td><td class="num">1.4%</td><td class="num">Sample 499</td></tr>
+        <tr><td><strong>Scale</strong></td><td>Multi-location teams</td><td class="num">0.9%</td><td class="num">Sample 1,999</td></tr>
+        <tr class="total"><td colspan="2">Blended take rate in this sample</td><td class="num">1.3%</td><td class="num">&mdash;</td></tr>
+      </tbody>
+    </table>
+    <div class="slide__foot"><span class="folio">Model &middot; Sample data</span><span class="folio">05 / 06</span></div>
+  </section>
+
+  <!-- 6 / Ask -->
+  <section class="slide" aria-labelledby="ft-ask-title">
+    <div class="slide__head">
+      <p class="kicker">The ask</p>
+      <h2 id="ft-ask-title" class="sr-only">The ask: sample raise and use of funds</h2>
+    </div>
+    <p class="ask">Sample 2.5M</p>
+    <p class="lede" style="color: var(--muted-on-deep); max-width: 52ch; margin-top: var(--space-4)">Seed round to reach two new regions and eighteen months of runway. Replace with your real number, currency and timeline.</p>
+    <div class="use">
+      <div><strong>50%</strong><span>Product and risk engineering</span></div>
+      <div><strong>30%</strong><span>Merchant acquisition</span></div>
+      <div><strong>20%</strong><span>Licensing and compliance</span></div>
+    </div>
+    <div class="slide__foot"><span class="folio">Ask &middot; Sample data</span><span class="folio">06 / 06</span></div>
+  </section>
+
+</main>
+</body>
+</html>

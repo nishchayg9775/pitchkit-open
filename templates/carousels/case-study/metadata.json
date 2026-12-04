@@ -1,0 +1,47 @@
+{
+  "name": "Case Study / Result Carousel",
+  "slug": "case-study",
+  "category": "social-carousel",
+  "description": "Six-slide 4:5 case-study carousel: result cover, before and goal, three moves, results grid, client quote and call to action. Field-report art direction.",
+  "author": "Nishchay Gupta",
+  "license": "MIT",
+  "licenseConfirmed": true,
+  "sampleData": {
+    "fictional": true,
+    "label": "Fictional sample data throughout; replace before real use."
+  },
+  "preview": {
+    "path": "index.html",
+    "slides": 6
+  },
+  "accessibility": {
+    "notes": "Before/after labelled in text, approach as an ordered list, quote as blockquote with sample labelling, print stylesheet one slide per portrait page.",
+    "contrastPairs": [
+      {
+        "foreground": "#173F2C",
+        "background": "#F4F1E6",
+        "ratio": 10.41,
+        "use": "Body text on cream"
+      },
+      {
+        "foreground": "#F4F1E6",
+        "background": "#173F2C",
+        "ratio": 10.41,
+        "use": "Text on deep green results slide"
+      },
+      {
+        "foreground": "#A34A24",
+        "background": "#F4F1E6",
+        "ratio": 5.21,
+        "use": "Accent text on cream"
+      }
+    ]
+  },
+  "tags": [
+    "case-study",
+    "results",
+    "carousel",
+    "4-5"
+  ],
+  "version": "1.0.0"
+}

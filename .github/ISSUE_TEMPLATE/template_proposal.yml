@@ -1,0 +1,37 @@
+name: Template proposal
+description: Propose a new pitch-deck or carousel template before building it
+title: "[Template] "
+labels: ["template", "enhancement"]
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Who is this for, and what job does it do?
+      description: The audience and the presentation situation. Templates need a defined use case, not just a new look.
+    validations:
+      required: true
+  - type: textarea
+    id: slides
+    attributes:
+      label: Proposed slides
+      description: List the slides in order and what each one proves or explains.
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: How is it different from existing templates?
+      description: Near-duplicates and recolours are not accepted. What can a user do with this that they cannot do today?
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights and originality
+      options:
+        - label: This will be my original work, or work I hold rights to license under MIT
+          required: true
+        - label: Sample companies, figures and quotes will be fictional and labelled
+          required: true
+        - label: No client, brand or stock assets without redistribution rights
+          required: true

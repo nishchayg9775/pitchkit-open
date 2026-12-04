@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PitchKit Open - Accessible Pitch Deck and Carousel Templates</title>
+<meta name="description" content="Free, accessible, code-based pitch-deck and social-carousel templates in plain HTML and CSS. MIT licensed, no external assets, measured colour contrast.">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<style>
+  body { background: var(--paper); color: var(--ink); }
+  .wrap { max-width: 76rem; margin-inline: auto; padding: clamp(var(--space-5), 5vw, var(--space-12)); }
+
+  header { border-bottom: 3px solid var(--ink); padding-bottom: var(--space-8); }
+  .masthead {
+    display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap;
+    font-family: var(--font-mono); font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-muted);
+  }
+  h1 {
+    font-family: var(--font-serif); font-weight: 400;
+    font-size: clamp(2.8rem, 8vw, 5.5rem); line-height: 1.02; letter-spacing: -0.02em;
+    margin: var(--space-8) 0 var(--space-4); max-width: 14ch; text-wrap: balance;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lede { font-size: clamp(1.05rem, 2vw, 1.3rem); color: #33302A; max-width: 58ch; margin: 0; }
+  .facts {
+    display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8);
+    margin: var(--space-8) 0 0; padding: 0; list-style: none;
+    font-family: var(--font-mono); font-size: var(--text-sm);
+  }
+  .facts strong { color: var(--accent); }
+
+  section { margin-top: var(--space-16); }
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4);
+    border-bottom: 1px solid var(--line); padding-bottom: var(--space-3); margin-bottom: var(--space-6);
+  }
+  .section-head h2 { font-size: var(--text-2xl); margin: 0; letter-spacing: -0.01em; }
+  .section-head .kicker { color: var(--accent); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--space-6); }
+  .card { display: grid; gap: var(--space-3); align-content: start; }
+  .card__poster {
+    border-radius: var(--radius-md); padding: var(--space-5);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    text-decoration: none; border: 1px solid var(--line);
+    transition: transform 160ms ease;
+  }
+  .card__poster:hover { transform: translateY(-3px); }
+  .card__poster--deck { aspect-ratio: 16 / 10; }
+  .card__poster--carousel { aspect-ratio: 4 / 3.4; }
+  .card__poster .kicker { margin-bottom: var(--space-2); }
+  .card__poster strong { font-size: var(--text-xl); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+  .card h3 { margin: 0; font-size: var(--text-lg); }
+  .card h3 a { text-underline-offset: 0.25em; }
+  .card p { margin: 0; color: var(--ink-muted); font-size: var(--text-sm); }
+  .card__meta { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-muted); }
+
+  /* Poster art direction mirrors each template family. */
+  .poster--fintech { background: #0C1F22; color: #F2EFE6; }
+  .poster--fintech .kicker { color: #7FE3C3; }
+  .poster--saas { background: #FFFFFF; color: #141414;
+    background-image: linear-gradient(#E8E4DA 1px, transparent 1px), linear-gradient(90deg, #E8E4DA 1px, transparent 1px);
+    background-size: 1.5rem 1.5rem; }
+  .poster--saas .kicker { color: #C73E1D; }
+  .poster--agency { background: #F7F1E5; color: #1C1917; font-family: var(--font-serif); }
+  .poster--agency .kicker { color: #7A2230; font-family: var(--font-mono); }
+  .poster--agency strong { font-weight: 400; font-size: var(--text-2xl); }
+  .poster--edu { background: #F2C14E; color: #191408; border: 3px solid #191408; box-shadow: 6px 6px 0 #191408; }
+  .poster--edu .kicker { color: #191408; font-weight: 700; }
+  .poster--launch { background: #101010; color: #F5F2EA; }
+  .poster--launch .kicker { color: #C8F169; }
+  .poster--case { background: #F4F1E6; color: #173F2C; font-family: var(--font-serif); }
+  .poster--case .kicker { color: #A34A24; font-family: var(--font-mono); }
+  .poster--case strong { font-weight: 400; font-size: var(--text-2xl); }
+
+  .wide-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--space-6); }
+  .wide-link {
+    display: block; text-decoration: none; border: 2px solid var(--ink);
+    border-radius: var(--radius-lg); padding: var(--space-6); background: #FFFFFF;
+  }
+  .wide-link:hover { background: var(--paper); }
+  .wide-link .kicker { color: var(--accent); }
+  .wide-link strong { display: block; font-size: var(--text-2xl); letter-spacing: -0.01em; margin: var(--space-2) 0; }
+  .wide-link span { color: var(--ink-muted); }
+
+  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-6); }
+  .how div { border-top: 2px solid var(--ink); padding-top: var(--space-4); }
+  .how h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+  .how p { margin: 0; color: var(--ink-muted); font-size: var(--text-sm); }
+  code { font-family: var(--font-mono); font-size: 0.92em; background: #FFFFFF; border: 1px solid var(--line); border-radius: 4px; padding: 0.05em 0.35em; }
+
+  footer { margin-top: var(--space-16); border-top: 3px solid var(--ink); padding-top: var(--space-6); color: var(--ink-muted); font-size: var(--text-sm); display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to template gallery</a>
+<div class="wrap">
+
+  <header>
+    <p class="masthead"><span>PitchKit Open</span><span>HTML / CSS &middot; MIT licensed</span><span>Sample data is fictional</span></p>
+    <h1>Pitch decks and carousels, <em>built like documents.</em></h1>
+    <p class="lede">Free, accessible templates in plain HTML and CSS for founders, freelancers and small teams. No build step, no webfonts, no hotlinked assets. Open a file, replace the fictional sample content, print or screenshot.</p>
+    <ul class="facts">
+      <li><strong>3</strong> pitch decks, 16:9, print-ready</li>
+      <li><strong>3</strong> carousels, 4:5 portrait</li>
+      <li><strong>6</strong> component snippets</li>
+      <li><strong>12</strong> palettes, contrast measured</li>
+    </ul>
+  </header>
+
+  <main id="main">
+
+    <section aria-labelledby="decks-title">
+      <div class="section-head">
+        <h2 id="decks-title">Pitch decks</h2>
+        <p class="kicker">16:9 &middot; Print: one slide per page</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <a class="card__poster card__poster--deck poster--fintech" href="templates/pitch-decks/fintech-product/index.html" aria-label="Open the fintech product pitch deck template">
+            <span class="kicker">Fintech product</span>
+            <strong>Payments that settle before lunch, not next week.</strong>
+          </a>
+          <h3><a href="templates/pitch-decks/fintech-product/index.html">Fintech product deck</a></h3>
+          <p>Problem, product steps, traction chart, pricing model and the ask. Ledger-dark art direction.</p>
+          <p class="card__meta">6 slides &middot; Dark + cream</p>
+        </article>
+
+        <article class="card">
+          <a class="card__poster card__poster--deck poster--saas" href="templates/pitch-decks/saas-metrics/index.html" aria-label="Open the SaaS metrics pitch deck template">
+            <span class="kicker">SaaS metrics</span>
+            <strong>Growth held. Efficiency improved.</strong>
+          </a>
+          <h3><a href="templates/pitch-decks/saas-metrics/index.html">SaaS metrics deck</a></h3>
+          <p>KPI snapshot, growth chart, cohort retention, unit economics and roadmap on graph paper.</p>
+          <p class="card__meta">6 slides &middot; Light + signal red</p>
+        </article>
+
+        <article class="card">
+          <a class="card__poster card__poster--deck poster--agency" href="templates/pitch-decks/agency-proposal/index.html" aria-label="Open the agency and freelancer proposal deck template">
+            <span class="kicker">Agency proposal</span>
+            <strong>A launch identity your team can actually run.</strong>
+          </a>
+          <h3><a href="templates/pitch-decks/agency-proposal/index.html">Agency / freelancer proposal</a></h3>
+          <p>Understanding, deliverables, process, fixed-fee table and next steps in editorial serif.</p>
+          <p class="card__meta">6 slides &middot; Cream + burgundy</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="carousels-title">
+      <div class="section-head">
+        <h2 id="carousels-title">Social carousels</h2>
+        <p class="kicker">4:5 portrait &middot; Screenshot or print</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <a class="card__poster card__poster--carousel poster--edu" href="templates/carousels/educational-tips/index.html" aria-label="Open the educational tips carousel template">
+            <span class="kicker">Educational tips</span>
+            <strong>4 type mistakes that make good design look cheap</strong>
+          </a>
+          <h3><a href="templates/carousels/educational-tips/index.html">Educational tips carousel</a></h3>
+          <p>Promise cover, four numbered tips with try-this examples, checklist recap.</p>
+          <p class="card__meta">6 slides &middot; Mustard + ink</p>
+        </article>
+
+        <article class="card">
+          <a class="card__poster card__poster--carousel poster--launch" href="templates/carousels/product-launch/index.html" aria-label="Open the product launch carousel template">
+            <span class="kicker">Product launch</span>
+            <strong>Your week, on one board.</strong>
+          </a>
+          <h3><a href="templates/carousels/product-launch/index.html">Product launch carousel</a></h3>
+          <p>Announcement, drawn product visual, benefit stat, pricing and one call to action.</p>
+          <p class="card__meta">5 slides &middot; Black + lime</p>
+        </article>
+
+        <article class="card">
+          <a class="card__poster card__poster--carousel poster--case" href="templates/carousels/case-study/index.html" aria-label="Open the case study carousel template">
+            <span class="kicker">Case study</span>
+            <strong>From quiet feed to weekend queues.</strong>
+          </a>
+          <h3><a href="templates/carousels/case-study/index.html">Case study / result carousel</a></h3>
+          <p>Before and goal, three moves, results grid, client quote and call to action.</p>
+          <p class="card__meta">6 slides &middot; Cream + deep green</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="library-title">
+      <div class="section-head">
+        <h2 id="library-title">Library</h2>
+        <p class="kicker">Components &middot; Palettes &middot; Tokens</p>
+      </div>
+      <div class="wide-links">
+        <a class="wide-link" href="components/index.html">
+          <span class="kicker">6 snippets</span>
+          <strong>Components</strong>
+          <span>KPI card, pricing table, testimonial, roadmap, comparison table and CTA slide, each copy-ready.</span>
+        </a>
+        <a class="wide-link" href="palettes/index.html">
+          <span class="kicker">12 palettes &middot; 43 measured pairs</span>
+          <strong>Accessible palettes</strong>
+          <span>Hex values, usage notes and WCAG contrast ratios computed from the pairs, with JSON data.</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="how-title">
+      <div class="section-head">
+        <h2 id="how-title">How to use</h2>
+        <p class="kicker">No build step</p>
+      </div>
+      <div class="how">
+        <div>
+          <h3>1. Preview</h3>
+          <p>Run <code>python3 -m http.server</code> in this folder and open the local address, or open <code>index.html</code> directly in a browser.</p>
+        </div>
+        <div>
+          <h3>2. Replace the sample</h3>
+          <p>Every company, figure and quote is fictional and labelled as sample. Swap in your real content and keep the heading structure.</p>
+        </div>
+        <div>
+          <h3>3. Export</h3>
+          <p>Decks print one slide per landscape page. Carousels print portrait, or screenshot each 4:5 slide for social posting.</p>
+        </div>
+        <div>
+          <h3>4. Validate</h3>
+          <p>Run <code>python3 tools/validate.py</code> to check metadata, structure, external links and every contrast claim.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>PitchKit Open by Nishchay Gupta. MIT licensed; see LICENSE. All sample companies, figures and quotes are fictional.</p>
+    <p>System fonts only. No external assets.</p>
+  </footer>
+
+</div>
+</body>
+</html>

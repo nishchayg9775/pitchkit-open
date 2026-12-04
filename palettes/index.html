@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessible Palettes - PitchKit Open</title>
+<meta name="description" content="Accessible colour palettes for pitch decks and carousels, with WCAG contrast ratios computed from the hex values.">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<style>
+  body { background: var(--paper); color: var(--ink); }
+  .wrap { max-width: 72rem; margin-inline: auto; padding: clamp(var(--space-5), 5vw, var(--space-12)); }
+  header { border-bottom: 3px solid var(--ink); padding-bottom: var(--space-6); margin-bottom: var(--space-10); }
+  .kicker { color: var(--accent); }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: var(--leading-tight); letter-spacing: -0.02em; margin: var(--space-3) 0; }
+  .lede { color: var(--ink-muted); font-size: var(--text-lg); max-width: 64ch; margin: 0; }
+  .palette { margin-bottom: var(--space-12); }
+  .palette h2 { font-size: var(--text-2xl); margin: 0 0 var(--space-1); }
+  .palette__usage { color: var(--ink-muted); max-width: 68ch; margin: 0 0 var(--space-5); }
+  .swatches { display: flex; flex-wrap: wrap; gap: var(--space-4); list-style: none; margin: 0 0 var(--space-5); padding: 0; }
+  .swatch { display: grid; gap: var(--space-1); }
+  .swatch__chip { width: 5.5rem; height: 3.5rem; border-radius: var(--radius-md); border: 1px solid var(--line); }
+  .swatch__role { font-size: var(--text-sm); font-weight: 600; }
+  code { font-family: var(--font-mono); font-size: var(--text-sm); }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 40rem; background: #FFFFFF; }
+  th, td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); vertical-align: middle; }
+  thead th { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; border-bottom: 2px solid var(--ink); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .pair-chip { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: var(--radius-sm); border: 1px solid var(--line); font-weight: 700; margin-right: var(--space-2); vertical-align: middle; }
+  footer { border-top: 1px solid var(--line); padding-top: var(--space-6); color: var(--ink-muted); font-size: var(--text-sm); }
+  @media print { .palette { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to palettes</a>
+<div class="wrap">
+  <header>
+    <p class="kicker">PitchKit Open &middot; Palettes</p>
+    <h1>Colour pairs with the maths shown.</h1>
+    <p class="lede">Every ratio below is computed from the hex values using the WCAG 2.x relative-luminance formula, and the validator recomputes them on each run. AA means at least 4.5:1 for normal text; AAA means at least 7:1. Machine-readable data lives in <a href="palettes.json">palettes.json</a>. <a href="../index.html">Back to gallery</a></p>
+  </header>
+  <main id="main">
+    <section class="palette" id="gallery-paper" aria-labelledby="gallery-paper-title">
+      <h2 id="gallery-paper-title">Gallery Paper</h2>
+      <p class="palette__usage">Default PitchKit Open identity. Warm paper, near-black ink, one vermilion signal for links, kickers and the single number that matters.</p>
+      <ul class="swatches"><li class="swatch"><span class="swatch__chip" style="background:#FAF6EE" aria-hidden="true"></span><span class="swatch__role">Paper</span><code>#FAF6EE</code></li><li class="swatch"><span class="swatch__chip" style="background:#16130E" aria-hidden="true"></span><span class="swatch__role">Ink</span><code>#16130E</code></li><li class="swatch"><span class="swatch__chip" style="background:#5A5348" aria-hidden="true"></span><span class="swatch__role">Muted ink</span><code>#5A5348</code></li><li class="swatch"><span class="swatch__chip" style="background:#B33A1B" aria-hidden="true"></span><span class="swatch__role">Vermilion</span><code>#B33A1B</code></li><li class="swatch"><span class="swatch__chip" style="background:#FFFFFF" aria-hidden="true"></span><span class="swatch__role">White</span><code>#FFFFFF</code></li></ul>
+      <div class="table-scroll"><table>
+        <caption class="sr-only">Measured contrast pairs for Gallery Paper</caption>
+        <thead><tr><th scope="col">Pair</th><th scope="col" class="num">Ratio</th><th scope="col">Level</th><th scope="col">Use</th></tr></thead>
+        <tbody><tr><td><span class="pair-chip" style="background:#FAF6EE;color:#16130E">Aa</span> <code>#16130E</code> on <code>#FAF6EE</code></td><td class="num">17.19:1</td><td>AAA</td><td>Body text on paper</td></tr><tr><td><span class="pair-chip" style="background:#FAF6EE;color:#5A5348">Aa</span> <code>#5A5348</code> on <code>#FAF6EE</code></td><td class="num">7.04:1</td><td>AAA</td><td>Secondary text on paper</td></tr><tr><td><span class="pair-chip" style="background:#FAF6EE;color:#B33A1B">Aa</span> <code>#B33A1B</code> on <code>#FAF6EE</code></td><td class="num">5.51:1</td><td>AA</td><td>Accent text and kickers on paper</td></tr><tr><td><span class="pair-chip" style="background:#B33A1B;color:#FFFFFF">Aa</span> <code>#FFFFFF</code> on <code>#B33A1B</code></td><td class="num">5.94:1</td><td>AA</td><td>Text on vermilion buttons and badges</td></tr></tbody>
+      </table></div>
+    </section>
+    <section class="palette" id="ledger-deep" aria-labelledby="ledger-deep-title">
+      <h2 id="ledger-deep-title">Ledger Deep</h2>
+      <p class="palette__usage">Fintech and finance decks. Deep green-black with cream type; mint reserved for key figures, never for long text blocks.</p>
+      <ul class="swatches"><li class="swatch"><span class="swatch__chip" style="background:#0C1F22" aria-hidden="true"></span><span class="swatch__role">Deep</span><code>#0C1F22</code></li><li class="swatch"><span class="swatch__chip" style="background:#F2EFE6" aria-hidden="true"></span><span class="swatch__role">Cream</span><code>#F2EFE6</code></li><li class="swatch"><span class="swatch__chip" style="background:#7FE3C3" aria-hidden="true"></span><span class="swatch__role">Mint</span><code>#7FE3C3</code></li><li class="swatch"><span class="swatch__chip" style="background:#B9CBC6" aria-hidden="true"></span><span class="swatch__role">Muted on deep</span><code>#B9CBC6</code></li><li class="swatch"><span class="swatch__chip" style="background:#0B6B57" aria-hidden="true"></span><span class="swatch__role">Teal</span><code>#0B6B57</code></li></ul>
+      <div class="table-scroll"><table>
+        <caption class="sr-only">Measured contrast pairs for Ledger Deep</caption>
+        <thead><tr><th scope="col">Pair</th><th scope="col" class="num">Ratio</th><th scope="col">Level</th><th scope="col">Use</th></tr></thead>
+        <tbody><tr><td><span class="pair-chip" style="background:#0C1F22;color:#F2EFE6">Aa</span> <code>#F2EFE6</code> on <code>#0C1F22</code></td><td class="num">14.79:1</td><td>AAA</td><td>Body text on deep slides</td></tr><tr><td><span class="pair-chip" style="background:#0C1F22;color:#7FE3C3">Aa</span> <code>#7FE3C3</code> on <code>#0C1F22</code></td><td class="num">11.08:1</td><td>AAA</td><td>Key figures and kickers on deep</td></tr><tr><td><span class="pair-chip" style="background:#0C1F22;color:#B9CBC6">Aa</span> <code>#B9CBC6</code> on <code>#0C1F22</code></td><td class="num">10.06:1</td><td>AAA</td><td>Secondary text on deep</td></tr><tr><td><span class="pair-chip" style="background:#F2EFE6;color:#0B6B57">Aa</span> <code>#0B6B57</code> on <code>#F2EFE6</code></td><td class="num">5.61:1</td><td>AA</td><td>Accent text on cream slides</td></tr></tbody>
+      </table></div>
+    </section>
+    <section class="palette" id="signal-red" aria-labelledby="signal-red-title">
+      <h2 id="signal-red-title">Signal Red</h2>
+      <p class="palette__usage">Metrics and board decks. White graph paper, ink type, one signal red for the number the room should remember.</p>
+      <ul class="swatches"><li class="swatch"><span class="swatch__chip" style="background:#FFFFFF" aria-hidden="true"></span><span class="swatch__role">White</span><code>#FFFFFF</code></li><li class="swatch"><span class="swatch__chip" style="background:#141414" aria-hidden="true"></span><span class="swatch__role">Ink</span><code>#141414</code></li><li class="swatch"><span class="swatch__chip" style="background:#C73E1D" aria-hidden="true"></span><span class="swatch__role">Signal red</span><code>#C73E1D</code></li><li class="swatch"><span class="swatch__chip" style="background:#595959" aria-hidden="true"></span><span class="swatch__role">Grey</span><code>#595959</code></li><li class="swatch"><span class="swatch__chip" style="background:#1D4ED8" aria-hidden="true"></span><span class="swatch__role">Data blue</span><code>#1D4ED8</code></li></ul>
+      <div class="table-scroll"><table>
+        <caption class="sr-only">Measured contrast pairs for Signal Red</caption>
+        <thead><tr><th scope="col">Pair</th><th scope="col" class="num">Ratio</th><th scope="col">Level</th><th scope="col">Use</th></tr></thead>
+        <tbody><tr><td><span class="pair-chip" style="background:#FFFFFF;color:#141414">Aa</span> <code>#141414</code> on <code>#FFFFFF</code></td><td class="num">18.42:1</td><td>AAA</td><td>Body text on white</td></tr><tr><td><span class="pair-chip" style="background:#FFFFFF;color:#C73E1D">Aa</span> <code>#C73E1D</code> on <code>#FFFFFF</code></td><td class="num">5.08:1</td><td>AA</td><td>Accent figures and kickers on white</td></tr><tr><td><span class="pair-chip" style="background:#FFFFFF;color:#595959">Aa</span> <code>#595959</code> on <code>#FFFFFF</code></td><td class="num">7.00:1</td><td>AAA</td><td>Secondary text and axis labels</td></tr><tr><td><span class="pair-chip" style="background:#FFFFFF;color:#1D4ED8">Aa</span> <code>#1D4ED8</code> on <code>#FFFFFF</code></td><td class="num">6.70:1</td><td>AA</td><td>Second data series, always with labels</td></tr></tbody>
+      </table></div>
+    </section>
+    <section class="palette" id="editorial-burgundy" aria-labelledby="editorial-burgundy-title">
+      <h2 id="editorial-burgundy-title">Editorial Burgundy</h2>
+      <p class="palette__usage">Agency and freelancer proposals. Cream paper and serif display type; burgundy works like an editor&#x27;s pencil.</p>
+      <ul class="swatches"><li class="swatch"><span class="swatch__chip" style="background:#F7F1E5" aria-hidden="true"></span><span class="swatch__role">Cream</span><code>#F7F1E5</code></li><li class="swatch"><span class="swatch__chip" style="background:#1C1917" aria-hidden="true"></span><span class="swatch__role">Ink</span><code>#1C1917</code></li><li class="swatch"><span class="swatch__chip" style="background:#7A2230" aria-hidden="true"></span><span class="swatch__role">Burgundy</span><code>#7A2230</code></li><li class="swatch"><span class="swatch__chip" style="background:#5C554B" aria-hidden="true"></span><span class="swatch__role">Muted</span><code>#5C554B</code></li></ul>
+      <div class="table-scroll"><table>
+        <caption class="sr-only">Measured contrast pairs for Editorial Burgundy</caption>
+        <thead><tr><th scope="col">Pair</th><th scope="col" class="num">Ratio</th><th scope="col">Level</th><th scope="col">Use</th></tr></thead>
+        <tbody><tr><td><span class="pair-chip" style="background:#F7F1E5;color:#1C1917">Aa</span> <code>#1C1917</code> on <code>#F7F1E5</code></td><td class="num">15.55:1</td><td>AAA</td><td>Body text on cream</td></tr><tr><td><span class="pair-chip" style="background:#F7F1E5;color:#7A2230">Aa</span> <code>#7A2230</code> on <code>#F7F1E5</code></td><td class="num">8.89:1</td><td>AAA</td><td>Accent text, numerals and kickers</td></tr><tr><td><span class="pair-chip" style="background:#7A2230;color:#F7F1E5">Aa</span> <code>#F7F1E5</code> on <code>#7A2230</code></td><td class="num">8.89:1</td><td>AAA</td><td>Text on burgundy closing slides</td></tr><tr><td><span class="pair-chip" style="background:#F7F1E5;color:#5C554B">Aa</span> <code>#5C554B</code> on <code>#F7F1E5</code></td><td class="num">6.54:1</td><td>AA</td><td>Secondary text on cream</td></tr></tbody>
+      </table></div>
+    </section>
+    <section class="palette" id="classroom-mustard" aria-labelledby="classroom-mustard-title">
+      <h2 id="classroom-mustard-title">Classroom Mustard</h2>
+      <p class="palette__usage">Educational carousels. Mustard covers, cream tip slides, heavy ink borders, rust for the recap slide.</p>
+      <ul class="swatches"><li class="swatch"><span class="swatch__chip" style="background:#F2C14E" aria-hidden="true"></span><span class="swatch__role">Mustard</span><code>#F2C14E</code></li><li class="swatch"><span class="swatch__chip" style="background:#FFF8E7" aria-hidden="true"></span><span class="swatch__role">Cream</span><code>#FFF8E7</code></li><li class="swatch"><span class="swatch__chip" style="background:#191408" aria-hidden="true"></span><span class="swatch__role">Ink</span><code>#191408</code></li><li class="swatch"><span class="swatch__chip" style="background:#9A3412" aria-hidden="true"></span><span class="swatch__role">Rust</span><code>#9A3412</code></li></ul>
+      <div class="table-scroll"><table>
+        <caption class="sr-only">Measured contrast pairs for Classroom Mustard</caption>
+        <thead><tr><th scope="col">Pair</th><th scope="col" class="num">Ratio</th><th scope="col">Level</th><th scope="col">Use</th></tr></thead>
+        <tbody><tr><td><span class="pair-chip" style="background:#F2C14E;color:#191408">Aa</span> <code>#191408</code> on <code>#F2C14E</code></td><td class="num">10.93:1</td><td>AAA</td><td>Cover headline on mustard</td></tr><tr><td><span class="pair-chip" style="background:#FFF8E7;color:#191408">Aa</span> <code>#191408</code> on <code>#FFF8E7</code></td><td class="num">17.32:1</td><td>AAA</td><td>Body text on cream</td></tr><tr><td><span class="pair-chip" style="background:#FFF8E7;color:#9A3412">Aa</span> <code>#9A3412</code> on <code>#FFF8E7</code></td><td class="num">6.90:1</td><td>AA</td><td>Accent text on cream</td></tr><tr><td><span class="pair-chip" style="background:#9A3412;color:#FFF8E7">Aa</span> <code>#FFF8E7</code> on <code>#9A3412</code></td><td class="num">6.90:1</td><td>AA</td><td>Text on rust recap slides</td></tr></tbody>
+      </table></div>
+    </section>
+    <section class="palette" id="night-launch" aria-labelledby="night-launch-title">
+      <h2 id="night-launch-title">Night Launch</h2>
+      <p class="palette__usage">Product launches. Near-black slides, off-white type, one acid-lime signal for badges and calls to action.</p>
+      <ul class="swatches"><li class="swatch"><span class="swatch__chip" style="background:#101010" aria-hidden="true"></span><span class="swatch__role">Black</span><code>#101010</code></li><li class="swatch"><span class="swatch__chip" style="background:#F5F2EA" aria-hidden="true"></span><span class="swatch__role">Off-white</span><code>#F5F2EA</code></li><li class="swatch"><span class="swatch__chip" style="background:#C8F169" aria-hidden="true"></span><span class="swatch__role">Lime</span><code>#C8F169</code></li><li class="swatch"><span class="swatch__chip" style="background:#C9C4B8" aria-hidden="true"></span><span class="swatch__role">Muted</span><code>#C9C4B8</code></li></ul>
+      <div class="table-scroll"><table>
+        <caption class="sr-only">Measured contrast pairs for Night Launch</caption>
+        <thead><tr><th scope="col">Pair</th><th scope="col" class="num">Ratio</th><th scope="col">Level</th><th scope="col">Use</th></tr></thead>
+        <tbody><tr><td><span class="pair-chip" style="background:#101010;color:#F5F2EA">Aa</span> <code>#F5F2EA</code> on <code>#101010</code></td><td class="num">17.01:1</td><td>AAA</td><td>Body text on black</td></tr><tr><td><span class="pair-chip" style="background:#101010;color:#C8F169">Aa</span> <code>#C8F169</code> on <code>#101010</code></td><td class="num">14.72:1</td><td>AAA</td><td>Accent figures and kickers on black</td></tr><tr><td><span class="pair-chip" style="background:#C8F169;color:#101010">Aa</span> <code>#101010</code> on <code>#C8F169</code></td><td class="num">14.72:1</td><td>AAA</td><td>Text on lime buttons and badges</td></tr><tr><td><span class="pair-chip" style="background:#101010;color:#C9C4B8">Aa</span> <code>#C9C4B8</code> on <code>#101010</code></td><td class="num">10.94:1</td><td>AAA</td><td>Secondary text on black</td></tr></tbody>
+      </table></div>
+    </section>
+    <section class="palette" id="field-report" aria-labelledby="field-report-title">
+      <h2 id="field-report-title">Field Report</h2>
+      <p class="palette__usage">Case studies and result stories. Cream paper, deep green ink, clay for before/after tension.</p>
+      <ul class="swatches"><li class="swatch"><span class="swatch__chip" style="background:#F4F1E6" aria-hidden="true"></span><span class="swatch__role">Cream</span><code>#F4F1E6</code></li><li class="swatch"><span class="swatch__chip" style="background:#173F2C" aria-hidden="true"></span><span class="swatch__role">Deep green</span><code>#173F2C</code></li><li class="swatch"><span class="swatch__chip" style="background:#A34A24" aria-hidden="true"></span><span class="swatch__role">Clay</span><code>#A34A24</code></li><li class="swatch"><span class="swatch__chip" style="background:#4E5A50" aria-hidden="true"></span><span class="swatch__role">Muted</span><code>#4E5A50</code></li></ul>
+      <div class="table-scroll"><table>
+        <caption class="sr-only">Measured contrast pairs for Field Report</caption>
+        <thead><tr><th scope="col">Pair</th><th scope="col" class="num">Ratio</th><th scope="col">Level</th><th scope="col">Use</th></tr></thead>
+        <tbody><tr><td><span class="pair-chip" style="background:#F4F1E6;color:#173F2C">Aa</span> <code>#173F2C</code> on <code>#F4F1E6</code></td><td class="num">10.41:1</td><td>AAA</td><td>Body text on cream</td></tr><tr><td><span class="pair-chip" style="background:#173F2C;color:#F4F1E6">Aa</span> <code>#F4F1E6</code> on <code>#173F2C</code></td><td class="num">10.41:1</td><td>AAA</td><td>Text on deep green result slides</td></tr><tr><td><span class="pair-chip" style="background:#F4F1E6;color:#A34A24">Aa</span> <code>#A34A24</code> on <code>#F4F1E6</code></td><td class="num">5.21:1</td><td>AA</td><td>Accent text and kickers on cream</td></tr><tr><td><span class="pair-chip" style="background:#F4F1E6;color:#4E5A50">Aa</span> <code>#4E5A50</code> on <code>#F4F1E6</code></td><td class="num">6.40:1</td><td>AA</td><td>Secondary text on cream</td></tr></tbody>
+      </table></div>
+    </section>
+    <section class="palette" id="ledger-navy" aria-labelledby="ledger-navy-title">
+      <h2 id="ledger-navy-title">Ledger Navy</h2>
+      <p class="palette__usage">Corporate and B2B decks that need to feel calm and auditable. Navy structure, dark gold only for small accents.</p>
+      <ul class="swatches"><li class="swatch"><span class="swatch__chip" style="background:#FFFFFF" aria-hidden="true"></span><span class="swatch__role">White</span><code>#FFFFFF</code></li><li class="swatch"><span class="swatch__chip" style="background:#16324F" aria-hidden="true"></span><span class="swatch__role">Navy</span><code>#16324F</code></li><li class="swatch"><span class="swatch__chip" style="background:#8A5A00" aria-hidden="true"></span><span class="swatch__role">Dark gold</span><code>#8A5A00</code></li></ul>
+      <div class="table-scroll"><table>
+        <caption class="sr-only">Measured contrast pairs for Ledger Navy</caption>
+        <thead><tr><th scope="col">Pair</th><th scope="col" class="num">Ratio</th><th scope="col">Level</th><th scope="col">Use</th></tr></thead>
+        <tbody><tr><td><span class="pair-chip" style="background:#FFFFFF;color:#16324F">Aa</span> <code>#16324F</code> on <code>#FFFFFF</code></td><td class="num">13.10:1</td><td>AAA</td><td>Headings and body text on white</td></tr><tr><td><span class="pair-chip" style="background:#16324F;color:#FFFFFF">Aa</span> <code>#FFFFFF</code> on <code>#16324F</code></td><td class="num">13.10:1</td><td>AAA</td><td>Text on navy title slides</td></tr><tr><td><span class="pair-chip" style="background:#FFFFFF;color:#8A5A00">Aa</span> <code>#8A5A00</code> on <code>#FFFFFF</code></td><td class="num">5.93:1</td><td>AA</td><td>Small accent labels on white</td></tr></tbody>
+      </table></div>
+    </section>
+    <section class="palette" id="plum-blush" aria-labelledby="plum-blush-title">
+      <h2 id="plum-blush-title">Plum Blush</h2>
+      <p class="palette__usage">Beauty, wellness and creator brands. Deep plum type on a pale blush ground; raspberry for accents.</p>
+      <ul class="swatches"><li class="swatch"><span class="swatch__chip" style="background:#FBF0F4" aria-hidden="true"></span><span class="swatch__role">Blush</span><code>#FBF0F4</code></li><li class="swatch"><span class="swatch__chip" style="background:#4A1D3F" aria-hidden="true"></span><span class="swatch__role">Plum</span><code>#4A1D3F</code></li><li class="swatch"><span class="swatch__chip" style="background:#9D2450" aria-hidden="true"></span><span class="swatch__role">Raspberry</span><code>#9D2450</code></li><li class="swatch"><span class="swatch__chip" style="background:#FFFFFF" aria-hidden="true"></span><span class="swatch__role">White</span><code>#FFFFFF</code></li></ul>
+      <div class="table-scroll"><table>
+        <caption class="sr-only">Measured contrast pairs for Plum Blush</caption>
+        <thead><tr><th scope="col">Pair</th><th scope="col" class="num">Ratio</th><th scope="col">Level</th><th scope="col">Use</th></tr></thead>
+        <tbody><tr><td><span class="pair-chip" style="background:#FBF0F4;color:#4A1D3F">Aa</span> <code>#4A1D3F</code> on <code>#FBF0F4</code></td><td class="num">12.27:1</td><td>AAA</td><td>Body text on blush</td></tr><tr><td><span class="pair-chip" style="background:#4A1D3F;color:#FFFFFF">Aa</span> <code>#FFFFFF</code> on <code>#4A1D3F</code></td><td class="num">13.65:1</td><td>AAA</td><td>Text on plum slides</td></tr><tr><td><span class="pair-chip" style="background:#FBF0F4;color:#9D2450">Aa</span> <code>#9D2450</code> on <code>#FBF0F4</code></td><td class="num">6.74:1</td><td>AA</td><td>Accent text on blush</td></tr></tbody>
+      </table></div>
+    </section>
+    <section class="palette" id="forest-mist" aria-labelledby="forest-mist-title">
+      <h2 id="forest-mist-title">Forest Mist</h2>
+      <p class="palette__usage">Sustainability, food and outdoor brands. Forest green on a mist ground; moss for secondary accents.</p>
+      <ul class="swatches"><li class="swatch"><span class="swatch__chip" style="background:#EDF3EE" aria-hidden="true"></span><span class="swatch__role">Mist</span><code>#EDF3EE</code></li><li class="swatch"><span class="swatch__chip" style="background:#1E3D2F" aria-hidden="true"></span><span class="swatch__role">Forest</span><code>#1E3D2F</code></li><li class="swatch"><span class="swatch__chip" style="background:#3F6212" aria-hidden="true"></span><span class="swatch__role">Moss</span><code>#3F6212</code></li><li class="swatch"><span class="swatch__chip" style="background:#FFFFFF" aria-hidden="true"></span><span class="swatch__role">White</span><code>#FFFFFF</code></li></ul>
+      <div class="table-scroll"><table>
+        <caption class="sr-only">Measured contrast pairs for Forest Mist</caption>
+        <thead><tr><th scope="col">Pair</th><th scope="col" class="num">Ratio</th><th scope="col">Level</th><th scope="col">Use</th></tr></thead>
+        <tbody><tr><td><span class="pair-chip" style="background:#EDF3EE;color:#1E3D2F">Aa</span> <code>#1E3D2F</code> on <code>#EDF3EE</code></td><td class="num">10.58:1</td><td>AAA</td><td>Body text on mist</td></tr><tr><td><span class="pair-chip" style="background:#1E3D2F;color:#FFFFFF">Aa</span> <code>#FFFFFF</code> on <code>#1E3D2F</code></td><td class="num">11.91:1</td><td>AAA</td><td>Text on forest slides</td></tr><tr><td><span class="pair-chip" style="background:#EDF3EE;color:#3F6212">Aa</span> <code>#3F6212</code> on <code>#EDF3EE</code></td><td class="num">6.29:1</td><td>AA</td><td>Accent text on mist</td></tr></tbody>
+      </table></div>
+    </section>
+    <section class="palette" id="slate-ice" aria-labelledby="slate-ice-title">
+      <h2 id="slate-ice-title">Slate Ice</h2>
+      <p class="palette__usage">Developer tools and infrastructure. Slate ink on ice; deep cyan for links, labels and data highlights.</p>
+      <ul class="swatches"><li class="swatch"><span class="swatch__chip" style="background:#EEF4F7" aria-hidden="true"></span><span class="swatch__role">Ice</span><code>#EEF4F7</code></li><li class="swatch"><span class="swatch__chip" style="background:#1F2937" aria-hidden="true"></span><span class="swatch__role">Slate</span><code>#1F2937</code></li><li class="swatch"><span class="swatch__chip" style="background:#0E5A6D" aria-hidden="true"></span><span class="swatch__role">Deep cyan</span><code>#0E5A6D</code></li><li class="swatch"><span class="swatch__chip" style="background:#FFFFFF" aria-hidden="true"></span><span class="swatch__role">White</span><code>#FFFFFF</code></li></ul>
+      <div class="table-scroll"><table>
+        <caption class="sr-only">Measured contrast pairs for Slate Ice</caption>
+        <thead><tr><th scope="col">Pair</th><th scope="col" class="num">Ratio</th><th scope="col">Level</th><th scope="col">Use</th></tr></thead>
+        <tbody><tr><td><span class="pair-chip" style="background:#EEF4F7;color:#1F2937">Aa</span> <code>#1F2937</code> on <code>#EEF4F7</code></td><td class="num">13.22:1</td><td>AAA</td><td>Body text on ice</td></tr><tr><td><span class="pair-chip" style="background:#1F2937;color:#FFFFFF">Aa</span> <code>#FFFFFF</code> on <code>#1F2937</code></td><td class="num">14.68:1</td><td>AAA</td><td>Text on slate slides</td></tr><tr><td><span class="pair-chip" style="background:#EEF4F7;color:#0E5A6D">Aa</span> <code>#0E5A6D</code> on <code>#EEF4F7</code></td><td class="num">7.00:1</td><td>AAA</td><td>Accent text on ice</td></tr></tbody>
+      </table></div>
+    </section>
+    <section class="palette" id="maroon-parchment" aria-labelledby="maroon-parchment-title">
+      <h2 id="maroon-parchment-title">Maroon Parchment</h2>
+      <p class="palette__usage">Heritage, publishing and education brands. Maroon and parchment with dark ochre accents.</p>
+      <ul class="swatches"><li class="swatch"><span class="swatch__chip" style="background:#FAF3E3" aria-hidden="true"></span><span class="swatch__role">Parchment</span><code>#FAF3E3</code></li><li class="swatch"><span class="swatch__chip" style="background:#571C24" aria-hidden="true"></span><span class="swatch__role">Maroon</span><code>#571C24</code></li><li class="swatch"><span class="swatch__chip" style="background:#8A5A00" aria-hidden="true"></span><span class="swatch__role">Dark ochre</span><code>#8A5A00</code></li></ul>
+      <div class="table-scroll"><table>
+        <caption class="sr-only">Measured contrast pairs for Maroon Parchment</caption>
+        <thead><tr><th scope="col">Pair</th><th scope="col" class="num">Ratio</th><th scope="col">Level</th><th scope="col">Use</th></tr></thead>
+        <tbody><tr><td><span class="pair-chip" style="background:#FAF3E3;color:#571C24">Aa</span> <code>#571C24</code> on <code>#FAF3E3</code></td><td class="num">11.90:1</td><td>AAA</td><td>Body text on parchment</td></tr><tr><td><span class="pair-chip" style="background:#571C24;color:#FAF3E3">Aa</span> <code>#FAF3E3</code> on <code>#571C24</code></td><td class="num">11.90:1</td><td>AAA</td><td>Text on maroon slides</td></tr><tr><td><span class="pair-chip" style="background:#FAF3E3;color:#8A5A00">Aa</span> <code>#8A5A00</code> on <code>#FAF3E3</code></td><td class="num">5.36:1</td><td>AA</td><td>Small accent labels on parchment</td></tr></tbody>
+      </table></div>
+    </section>
+  </main>
+  <footer>
+    <p>PitchKit Open palettes. MIT licensed. Contrast is necessary, not sufficient: also label chart series in words and never encode meaning by colour alone.</p>
+  </footer>
+</div>
+</body>
+</html>

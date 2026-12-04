@@ -1,0 +1,654 @@
+{
+  "version": "1.0.0",
+  "method": "WCAG 2.x relative-luminance contrast ratio, computed from the hex values below. tools/validate.py recomputes every ratio and fails if a stored value drifts.",
+  "palettes": [
+    {
+      "name": "Gallery Paper",
+      "slug": "gallery-paper",
+      "usage": "Default PitchKit Open identity. Warm paper, near-black ink, one vermilion signal for links, kickers and the single number that matters.",
+      "colors": [
+        {
+          "role": "Paper",
+          "hex": "#FAF6EE"
+        },
+        {
+          "role": "Ink",
+          "hex": "#16130E"
+        },
+        {
+          "role": "Muted ink",
+          "hex": "#5A5348"
+        },
+        {
+          "role": "Vermilion",
+          "hex": "#B33A1B"
+        },
+        {
+          "role": "White",
+          "hex": "#FFFFFF"
+        }
+      ],
+      "contrastPairs": [
+        {
+          "foreground": "#16130E",
+          "background": "#FAF6EE",
+          "ratio": 17.19,
+          "use": "Body text on paper",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#5A5348",
+          "background": "#FAF6EE",
+          "ratio": 7.04,
+          "use": "Secondary text on paper",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#B33A1B",
+          "background": "#FAF6EE",
+          "ratio": 5.51,
+          "use": "Accent text and kickers on paper",
+          "wcagAA": true,
+          "wcagAAA": false
+        },
+        {
+          "foreground": "#FFFFFF",
+          "background": "#B33A1B",
+          "ratio": 5.94,
+          "use": "Text on vermilion buttons and badges",
+          "wcagAA": true,
+          "wcagAAA": false
+        }
+      ]
+    },
+    {
+      "name": "Ledger Deep",
+      "slug": "ledger-deep",
+      "usage": "Fintech and finance decks. Deep green-black with cream type; mint reserved for key figures, never for long text blocks.",
+      "colors": [
+        {
+          "role": "Deep",
+          "hex": "#0C1F22"
+        },
+        {
+          "role": "Cream",
+          "hex": "#F2EFE6"
+        },
+        {
+          "role": "Mint",
+          "hex": "#7FE3C3"
+        },
+        {
+          "role": "Muted on deep",
+          "hex": "#B9CBC6"
+        },
+        {
+          "role": "Teal",
+          "hex": "#0B6B57"
+        }
+      ],
+      "contrastPairs": [
+        {
+          "foreground": "#F2EFE6",
+          "background": "#0C1F22",
+          "ratio": 14.79,
+          "use": "Body text on deep slides",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#7FE3C3",
+          "background": "#0C1F22",
+          "ratio": 11.08,
+          "use": "Key figures and kickers on deep",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#B9CBC6",
+          "background": "#0C1F22",
+          "ratio": 10.06,
+          "use": "Secondary text on deep",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#0B6B57",
+          "background": "#F2EFE6",
+          "ratio": 5.61,
+          "use": "Accent text on cream slides",
+          "wcagAA": true,
+          "wcagAAA": false
+        }
+      ]
+    },
+    {
+      "name": "Signal Red",
+      "slug": "signal-red",
+      "usage": "Metrics and board decks. White graph paper, ink type, one signal red for the number the room should remember.",
+      "colors": [
+        {
+          "role": "White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "role": "Ink",
+          "hex": "#141414"
+        },
+        {
+          "role": "Signal red",
+          "hex": "#C73E1D"
+        },
+        {
+          "role": "Grey",
+          "hex": "#595959"
+        },
+        {
+          "role": "Data blue",
+          "hex": "#1D4ED8"
+        }
+      ],
+      "contrastPairs": [
+        {
+          "foreground": "#141414",
+          "background": "#FFFFFF",
+          "ratio": 18.42,
+          "use": "Body text on white",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#C73E1D",
+          "background": "#FFFFFF",
+          "ratio": 5.08,
+          "use": "Accent figures and kickers on white",
+          "wcagAA": true,
+          "wcagAAA": false
+        },
+        {
+          "foreground": "#595959",
+          "background": "#FFFFFF",
+          "ratio": 7.0,
+          "use": "Secondary text and axis labels",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#1D4ED8",
+          "background": "#FFFFFF",
+          "ratio": 6.7,
+          "use": "Second data series, always with labels",
+          "wcagAA": true,
+          "wcagAAA": false
+        }
+      ]
+    },
+    {
+      "name": "Editorial Burgundy",
+      "slug": "editorial-burgundy",
+      "usage": "Agency and freelancer proposals. Cream paper and serif display type; burgundy works like an editor's pencil.",
+      "colors": [
+        {
+          "role": "Cream",
+          "hex": "#F7F1E5"
+        },
+        {
+          "role": "Ink",
+          "hex": "#1C1917"
+        },
+        {
+          "role": "Burgundy",
+          "hex": "#7A2230"
+        },
+        {
+          "role": "Muted",
+          "hex": "#5C554B"
+        }
+      ],
+      "contrastPairs": [
+        {
+          "foreground": "#1C1917",
+          "background": "#F7F1E5",
+          "ratio": 15.55,
+          "use": "Body text on cream",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#7A2230",
+          "background": "#F7F1E5",
+          "ratio": 8.89,
+          "use": "Accent text, numerals and kickers",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#F7F1E5",
+          "background": "#7A2230",
+          "ratio": 8.89,
+          "use": "Text on burgundy closing slides",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#5C554B",
+          "background": "#F7F1E5",
+          "ratio": 6.54,
+          "use": "Secondary text on cream",
+          "wcagAA": true,
+          "wcagAAA": false
+        }
+      ]
+    },
+    {
+      "name": "Classroom Mustard",
+      "slug": "classroom-mustard",
+      "usage": "Educational carousels. Mustard covers, cream tip slides, heavy ink borders, rust for the recap slide.",
+      "colors": [
+        {
+          "role": "Mustard",
+          "hex": "#F2C14E"
+        },
+        {
+          "role": "Cream",
+          "hex": "#FFF8E7"
+        },
+        {
+          "role": "Ink",
+          "hex": "#191408"
+        },
+        {
+          "role": "Rust",
+          "hex": "#9A3412"
+        }
+      ],
+      "contrastPairs": [
+        {
+          "foreground": "#191408",
+          "background": "#F2C14E",
+          "ratio": 10.93,
+          "use": "Cover headline on mustard",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#191408",
+          "background": "#FFF8E7",
+          "ratio": 17.32,
+          "use": "Body text on cream",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#9A3412",
+          "background": "#FFF8E7",
+          "ratio": 6.9,
+          "use": "Accent text on cream",
+          "wcagAA": true,
+          "wcagAAA": false
+        },
+        {
+          "foreground": "#FFF8E7",
+          "background": "#9A3412",
+          "ratio": 6.9,
+          "use": "Text on rust recap slides",
+          "wcagAA": true,
+          "wcagAAA": false
+        }
+      ]
+    },
+    {
+      "name": "Night Launch",
+      "slug": "night-launch",
+      "usage": "Product launches. Near-black slides, off-white type, one acid-lime signal for badges and calls to action.",
+      "colors": [
+        {
+          "role": "Black",
+          "hex": "#101010"
+        },
+        {
+          "role": "Off-white",
+          "hex": "#F5F2EA"
+        },
+        {
+          "role": "Lime",
+          "hex": "#C8F169"
+        },
+        {
+          "role": "Muted",
+          "hex": "#C9C4B8"
+        }
+      ],
+      "contrastPairs": [
+        {
+          "foreground": "#F5F2EA",
+          "background": "#101010",
+          "ratio": 17.01,
+          "use": "Body text on black",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#C8F169",
+          "background": "#101010",
+          "ratio": 14.72,
+          "use": "Accent figures and kickers on black",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#101010",
+          "background": "#C8F169",
+          "ratio": 14.72,
+          "use": "Text on lime buttons and badges",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#C9C4B8",
+          "background": "#101010",
+          "ratio": 10.94,
+          "use": "Secondary text on black",
+          "wcagAA": true,
+          "wcagAAA": true
+        }
+      ]
+    },
+    {
+      "name": "Field Report",
+      "slug": "field-report",
+      "usage": "Case studies and result stories. Cream paper, deep green ink, clay for before/after tension.",
+      "colors": [
+        {
+          "role": "Cream",
+          "hex": "#F4F1E6"
+        },
+        {
+          "role": "Deep green",
+          "hex": "#173F2C"
+        },
+        {
+          "role": "Clay",
+          "hex": "#A34A24"
+        },
+        {
+          "role": "Muted",
+          "hex": "#4E5A50"
+        }
+      ],
+      "contrastPairs": [
+        {
+          "foreground": "#173F2C",
+          "background": "#F4F1E6",
+          "ratio": 10.41,
+          "use": "Body text on cream",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#F4F1E6",
+          "background": "#173F2C",
+          "ratio": 10.41,
+          "use": "Text on deep green result slides",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#A34A24",
+          "background": "#F4F1E6",
+          "ratio": 5.21,
+          "use": "Accent text and kickers on cream",
+          "wcagAA": true,
+          "wcagAAA": false
+        },
+        {
+          "foreground": "#4E5A50",
+          "background": "#F4F1E6",
+          "ratio": 6.4,
+          "use": "Secondary text on cream",
+          "wcagAA": true,
+          "wcagAAA": false
+        }
+      ]
+    },
+    {
+      "name": "Ledger Navy",
+      "slug": "ledger-navy",
+      "usage": "Corporate and B2B decks that need to feel calm and auditable. Navy structure, dark gold only for small accents.",
+      "colors": [
+        {
+          "role": "White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "role": "Navy",
+          "hex": "#16324F"
+        },
+        {
+          "role": "Dark gold",
+          "hex": "#8A5A00"
+        }
+      ],
+      "contrastPairs": [
+        {
+          "foreground": "#16324F",
+          "background": "#FFFFFF",
+          "ratio": 13.1,
+          "use": "Headings and body text on white",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#FFFFFF",
+          "background": "#16324F",
+          "ratio": 13.1,
+          "use": "Text on navy title slides",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#8A5A00",
+          "background": "#FFFFFF",
+          "ratio": 5.93,
+          "use": "Small accent labels on white",
+          "wcagAA": true,
+          "wcagAAA": false
+        }
+      ]
+    },
+    {
+      "name": "Plum Blush",
+      "slug": "plum-blush",
+      "usage": "Beauty, wellness and creator brands. Deep plum type on a pale blush ground; raspberry for accents.",
+      "colors": [
+        {
+          "role": "Blush",
+          "hex": "#FBF0F4"
+        },
+        {
+          "role": "Plum",
+          "hex": "#4A1D3F"
+        },
+        {
+          "role": "Raspberry",
+          "hex": "#9D2450"
+        },
+        {
+          "role": "White",
+          "hex": "#FFFFFF"
+        }
+      ],
+      "contrastPairs": [
+        {
+          "foreground": "#4A1D3F",
+          "background": "#FBF0F4",
+          "ratio": 12.27,
+          "use": "Body text on blush",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#FFFFFF",
+          "background": "#4A1D3F",
+          "ratio": 13.65,
+          "use": "Text on plum slides",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#9D2450",
+          "background": "#FBF0F4",
+          "ratio": 6.74,
+          "use": "Accent text on blush",
+          "wcagAA": true,
+          "wcagAAA": false
+        }
+      ]
+    },
+    {
+      "name": "Forest Mist",
+      "slug": "forest-mist",
+      "usage": "Sustainability, food and outdoor brands. Forest green on a mist ground; moss for secondary accents.",
+      "colors": [
+        {
+          "role": "Mist",
+          "hex": "#EDF3EE"
+        },
+        {
+          "role": "Forest",
+          "hex": "#1E3D2F"
+        },
+        {
+          "role": "Moss",
+          "hex": "#3F6212"
+        },
+        {
+          "role": "White",
+          "hex": "#FFFFFF"
+        }
+      ],
+      "contrastPairs": [
+        {
+          "foreground": "#1E3D2F",
+          "background": "#EDF3EE",
+          "ratio": 10.58,
+          "use": "Body text on mist",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#FFFFFF",
+          "background": "#1E3D2F",
+          "ratio": 11.91,
+          "use": "Text on forest slides",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#3F6212",
+          "background": "#EDF3EE",
+          "ratio": 6.29,
+          "use": "Accent text on mist",
+          "wcagAA": true,
+          "wcagAAA": false
+        }
+      ]
+    },
+    {
+      "name": "Slate Ice",
+      "slug": "slate-ice",
+      "usage": "Developer tools and infrastructure. Slate ink on ice; deep cyan for links, labels and data highlights.",
+      "colors": [
+        {
+          "role": "Ice",
+          "hex": "#EEF4F7"
+        },
+        {
+          "role": "Slate",
+          "hex": "#1F2937"
+        },
+        {
+          "role": "Deep cyan",
+          "hex": "#0E5A6D"
+        },
+        {
+          "role": "White",
+          "hex": "#FFFFFF"
+        }
+      ],
+      "contrastPairs": [
+        {
+          "foreground": "#1F2937",
+          "background": "#EEF4F7",
+          "ratio": 13.22,
+          "use": "Body text on ice",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#FFFFFF",
+          "background": "#1F2937",
+          "ratio": 14.68,
+          "use": "Text on slate slides",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#0E5A6D",
+          "background": "#EEF4F7",
+          "ratio": 7.0,
+          "use": "Accent text on ice",
+          "wcagAA": true,
+          "wcagAAA": true
+        }
+      ]
+    },
+    {
+      "name": "Maroon Parchment",
+      "slug": "maroon-parchment",
+      "usage": "Heritage, publishing and education brands. Maroon and parchment with dark ochre accents.",
+      "colors": [
+        {
+          "role": "Parchment",
+          "hex": "#FAF3E3"
+        },
+        {
+          "role": "Maroon",
+          "hex": "#571C24"
+        },
+        {
+          "role": "Dark ochre",
+          "hex": "#8A5A00"
+        }
+      ],
+      "contrastPairs": [
+        {
+          "foreground": "#571C24",
+          "background": "#FAF3E3",
+          "ratio": 11.9,
+          "use": "Body text on parchment",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#FAF3E3",
+          "background": "#571C24",
+          "ratio": 11.9,
+          "use": "Text on maroon slides",
+          "wcagAA": true,
+          "wcagAAA": true
+        },
+        {
+          "foreground": "#8A5A00",
+          "background": "#FAF3E3",
+          "ratio": 5.36,
+          "use": "Small accent labels on parchment",
+          "wcagAA": true,
+          "wcagAAA": false
+        }
+      ]
+    }
+  ]
+}

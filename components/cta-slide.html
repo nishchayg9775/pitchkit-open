@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTA Slide Component - PitchKit Open</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<style>
+  body { background: var(--paper); color: var(--ink); padding: clamp(var(--space-4), 5vw, var(--space-10)); }
+  main { max-width: 62rem; margin-inline: auto; }
+  h1 { font-size: var(--text-2xl); margin: 0 0 var(--space-2); }
+  .note { color: var(--ink-muted); max-width: 62ch; }
+  .demo { margin-top: var(--space-8); }
+
+  /* ===== CTA slide snippet: copy from here =====
+     Ink on paper 17.19:1, paper on ink 17.19:1, white on
+     vermilion 5.94:1. One action, stated with its outcome. */
+  .pk-cta {
+    background: var(--ink); color: var(--paper); border-radius: var(--radius-lg);
+    padding: clamp(var(--space-8), 6vw, var(--space-16));
+    aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: center;
+  }
+  @media (max-width: 44rem) { .pk-cta { aspect-ratio: auto; } }
+  .pk-cta__kicker {
+    font-family: var(--font-mono); font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label); text-transform: uppercase; margin: 0;
+  }
+  .pk-cta h2 {
+    margin: var(--space-3) 0 0; font-size: clamp(1.9rem, 5vw, 3.2rem);
+    line-height: var(--leading-tight); letter-spacing: -0.015em; max-width: 18ch; text-wrap: balance;
+  }
+  .pk-cta p.pk-cta__support { margin: var(--space-4) 0 0; max-width: 48ch; }
+  .pk-cta__action { margin: var(--space-8) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+  .pk-cta__button {
+    background: var(--accent); color: var(--on-accent); font-weight: 700;
+    text-decoration: none; padding: var(--space-4) var(--space-8); border-radius: var(--radius-pill);
+  }
+  .pk-cta__alt { text-underline-offset: 0.25em; }
+  /* ===== CTA slide snippet: copy to here ===== */
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker" style="color: var(--accent)">Component &middot; Sample data</p>
+  <h1>CTA slide</h1>
+  <p class="note">The last slide of a deck earns one action. Say what happens after the click or reply, and give a lower-commitment alternative for people who are not ready.</p>
+
+  <div class="demo">
+    <!-- Snippet markup -->
+    <section class="pk-cta" aria-labelledby="cta-demo-title">
+      <p class="pk-cta__kicker">Next step &middot; Sample</p>
+      <h2 id="cta-demo-title">Book a 20-minute working session.</h2>
+      <p class="pk-cta__support">Bring your current deck. We will rebuild one slide live and leave you the file, whether or not we work together. Fictional offer for layout purposes.</p>
+      <p class="pk-cta__action">
+        <a class="pk-cta__button" href="#demo">Book the session (sample)</a>
+        <a class="pk-cta__alt" href="#demo">Or reply by email (sample)</a>
+      </p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

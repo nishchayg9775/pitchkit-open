@@ -1,0 +1,47 @@
+{
+  "name": "Fintech Product Pitch Deck",
+  "slug": "fintech-product",
+  "category": "pitch-deck",
+  "description": "Six-slide 16:9 investor deck for a fintech product: cover, problem, product, traction chart, pricing model and the ask. Ledger-dark art direction.",
+  "author": "Nishchay Gupta",
+  "license": "MIT",
+  "licenseConfirmed": true,
+  "sampleData": {
+    "fictional": true,
+    "label": "Fictional sample data throughout; replace before real use."
+  },
+  "preview": {
+    "path": "index.html",
+    "slides": 6
+  },
+  "accessibility": {
+    "notes": "Semantic sections with labelled headings, chart values labelled in the SVG and described with role=img and aria-label, pricing as a real table with caption and scoped headers, print stylesheet one slide per landscape page.",
+    "contrastPairs": [
+      {
+        "foreground": "#F2EFE6",
+        "background": "#0C1F22",
+        "ratio": 14.79,
+        "use": "Body text on deep slides"
+      },
+      {
+        "foreground": "#7FE3C3",
+        "background": "#0C1F22",
+        "ratio": 11.08,
+        "use": "Key figures on deep"
+      },
+      {
+        "foreground": "#0B6B57",
+        "background": "#F2EFE6",
+        "ratio": 5.61,
+        "use": "Accent text on cream slides"
+      }
+    ]
+  },
+  "tags": [
+    "fintech",
+    "investor-deck",
+    "dark",
+    "16-9"
+  ],
+  "version": "1.0.0"
+}

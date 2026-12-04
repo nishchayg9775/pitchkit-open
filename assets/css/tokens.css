@@ -1,0 +1,144 @@
+/* PitchKit Open design tokens.
+   System font stacks only: no webfonts, no external requests.
+   Contrast ratios for the colour pairs below are computed and
+   recorded in palettes/palettes.json; tools/validate.py recomputes them. */
+
+:root {
+  /* Type */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  --text-5xl: 3.75rem;
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.25;
+  --leading-body: 1.55;
+  --tracking-label: 0.14em;
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Elevation (kept quiet; templates lean on rules and flat colour) */
+  --shadow-slide: 0 1px 2px rgb(20 18 12 / 0.08), 0 12px 32px rgb(20 18 12 / 0.10);
+  --shadow-card: 0 1px 2px rgb(20 18 12 / 0.06), 0 6px 18px rgb(20 18 12 / 0.07);
+
+  /* Gallery / shared neutrals. Ink on paper 17.19:1, muted on paper 7.04:1,
+     vermilion on paper 5.51:1, white on vermilion 5.94:1. */
+  --paper: #FAF6EE;
+  --ink: #16130E;
+  --ink-muted: #5A5348;
+  --accent: #B33A1B;
+  --on-accent: #FFFFFF;
+  --line: #D8CFBC;
+
+  /* Chart series (pair with labels; never encode meaning by colour alone) */
+  --chart-1: #0B6B57;
+  --chart-2: #B33A1B;
+  --chart-3: #1D4ED8;
+  --chart-4: #8A5A00;
+  --chart-5: #7A2230;
+  --chart-6: #3F6212;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* Visible keyboard focus everywhere. Templates may restyle the colour
+   but must keep a focus indicator at least this clear. */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -4rem;
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: top 160ms ease;
+}
+
+.skip-link:focus-visible {
+  top: var(--space-4);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Small caps mono label used across templates for kickers and folios. */
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

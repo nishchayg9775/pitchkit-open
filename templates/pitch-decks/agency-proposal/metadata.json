@@ -1,0 +1,47 @@
+{
+  "name": "Agency / Freelancer Proposal Deck",
+  "slug": "agency-proposal",
+  "category": "pitch-deck",
+  "description": "Six-slide 16:9 proposal deck for agencies and freelancers: understanding, deliverables, process, fixed-fee investment table and next steps. Editorial serif art direction.",
+  "author": "Nishchay Gupta",
+  "license": "MIT",
+  "licenseConfirmed": true,
+  "sampleData": {
+    "fictional": true,
+    "label": "Fictional sample data throughout; replace before real use."
+  },
+  "preview": {
+    "path": "index.html",
+    "slides": 6
+  },
+  "accessibility": {
+    "notes": "Numbered sections with real headings, pricing as a captioned table, testimonial marked up as blockquote with sample labelling, print stylesheet one slide per landscape page.",
+    "contrastPairs": [
+      {
+        "foreground": "#1C1917",
+        "background": "#F7F1E5",
+        "ratio": 15.55,
+        "use": "Body text on cream"
+      },
+      {
+        "foreground": "#7A2230",
+        "background": "#F7F1E5",
+        "ratio": 8.89,
+        "use": "Accent text on cream"
+      },
+      {
+        "foreground": "#F7F1E5",
+        "background": "#7A2230",
+        "ratio": 8.89,
+        "use": "Text on burgundy closing slide"
+      }
+    ]
+  },
+  "tags": [
+    "agency",
+    "freelancer",
+    "proposal",
+    "16-9"
+  ],
+  "version": "1.0.0"
+}

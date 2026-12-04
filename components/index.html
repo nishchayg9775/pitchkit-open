@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components - PitchKit Open</title>
+<meta name="description" content="Accessible HTML/CSS component snippets for pitch decks and carousels: KPI card, pricing table, testimonial, roadmap, comparison table and CTA slide.">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<style>
+  body { background: var(--paper); color: var(--ink); }
+  .wrap { max-width: 72rem; margin-inline: auto; padding: clamp(var(--space-5), 5vw, var(--space-12)); }
+  header { border-bottom: 3px solid var(--ink); padding-bottom: var(--space-6); margin-bottom: var(--space-10); }
+  .kicker { color: var(--accent); }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: var(--leading-tight); letter-spacing: -0.02em; margin: var(--space-3) 0; }
+  .lede { color: var(--ink-muted); font-size: var(--text-lg); max-width: 62ch; margin: 0; }
+  nav { margin-top: var(--space-6); }
+  nav ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; margin: 0; padding: 0; font-family: var(--font-mono); font-size: var(--text-sm); }
+  nav a { text-underline-offset: 0.25em; }
+  section { margin-bottom: var(--space-12); }
+  section > h2 { font-size: var(--text-2xl); margin: 0 0 var(--space-1); }
+  section > p { color: var(--ink-muted); margin: 0 0 var(--space-4); max-width: 68ch; }
+  iframe {
+    width: 100%; border: 1px solid var(--line); border-radius: var(--radius-lg);
+    background: #FFFFFF; display: block;
+  }
+  .open-link { font-family: var(--font-mono); font-size: var(--text-sm); }
+  footer { border-top: 1px solid var(--line); padding-top: var(--space-6); color: var(--ink-muted); font-size: var(--text-sm); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to components</a>
+<div class="wrap">
+  <header>
+    <p class="kicker">PitchKit Open &middot; Components</p>
+    <h1>Snippets that drop into any slide.</h1>
+    <p class="lede">Each component is a standalone file with copy-marked CSS and semantic markup. All figures and quotes are fictional samples. <a href="../index.html">Back to gallery</a></p>
+    <nav aria-label="Components on this page">
+      <ul>
+        <li><a href="#kpi-card">KPI card</a></li>
+        <li><a href="#pricing-table">Pricing table</a></li>
+        <li><a href="#testimonial">Testimonial</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#comparison-table">Comparison table</a></li>
+        <li><a href="#cta-slide">CTA slide</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="kpi-card" aria-labelledby="kpi-card-title">
+      <h2 id="kpi-card-title">KPI card</h2>
+      <p>One metric with direction stated in words. <a class="open-link" href="kpi-card.html">Open kpi-card.html</a></p>
+      <iframe src="kpi-card.html" title="KPI card component preview" height="430" loading="lazy"></iframe>
+    </section>
+
+    <section id="pricing-table" aria-labelledby="pricing-table-title">
+      <h2 id="pricing-table-title">Pricing table</h2>
+      <p>Three tiers named for who they fit, featured plan labelled in text. <a class="open-link" href="pricing-table.html">Open pricing-table.html</a></p>
+      <iframe src="pricing-table.html" title="Pricing table component preview" height="640" loading="lazy"></iframe>
+    </section>
+
+    <section id="testimonial" aria-labelledby="testimonial-title">
+      <h2 id="testimonial-title">Testimonial</h2>
+      <p>Permissioned quote pattern with initials instead of a stock face. <a class="open-link" href="testimonial.html">Open testimonial.html</a></p>
+      <iframe src="testimonial.html" title="Testimonial component preview" height="470" loading="lazy"></iframe>
+    </section>
+
+    <section id="roadmap" aria-labelledby="roadmap-title">
+      <h2 id="roadmap-title">Roadmap</h2>
+      <p>Four phases, each with the outcome that proves it shipped. <a class="open-link" href="roadmap.html">Open roadmap.html</a></p>
+      <iframe src="roadmap.html" title="Roadmap component preview" height="470" loading="lazy"></iframe>
+    </section>
+
+    <section id="comparison-table" aria-labelledby="comparison-table-title">
+      <h2 id="comparison-table-title">Comparison table</h2>
+      <p>Criteria in words, not ticks, so the table works read aloud. <a class="open-link" href="comparison-table.html">Open comparison-table.html</a></p>
+      <iframe src="comparison-table.html" title="Comparison table component preview" height="560" loading="lazy"></iframe>
+    </section>
+
+    <section id="cta-slide" aria-labelledby="cta-slide-title">
+      <h2 id="cta-slide-title">CTA slide</h2>
+      <p>One action, its outcome stated, plus a lower-commitment alternative. <a class="open-link" href="cta-slide.html">Open cta-slide.html</a></p>
+      <iframe src="cta-slide.html" title="CTA slide component preview" height="640" loading="lazy"></iframe>
+    </section>
+  </main>
+
+  <footer>
+    <p>PitchKit Open components. MIT licensed; see the LICENSE file in the repository root. Sample data is fictional.</p>
+  </footer>
+</div>
+</body>
+</html>

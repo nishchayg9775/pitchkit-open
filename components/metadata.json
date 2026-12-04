@@ -1,0 +1,47 @@
+{
+  "name": "Component Snippets",
+  "slug": "components",
+  "category": "component",
+  "description": "Six copy-ready HTML/CSS snippets: KPI card, pricing table, testimonial, roadmap, comparison table and CTA slide, each in its own standalone file.",
+  "author": "Nishchay Gupta",
+  "license": "MIT",
+  "licenseConfirmed": true,
+  "sampleData": {
+    "fictional": true,
+    "label": "Fictional sample data throughout; replace before real use."
+  },
+  "preview": {
+    "path": "index.html",
+    "slides": 6
+  },
+  "accessibility": {
+    "notes": "Semantic markup per snippet (article, figure, table with caption and scoped headers, ordered list), direction and status stated in words, visible focus styles inherited from tokens.css.",
+    "contrastPairs": [
+      {
+        "foreground": "#16130E",
+        "background": "#FAF6EE",
+        "ratio": 17.19,
+        "use": "Body text on paper"
+      },
+      {
+        "foreground": "#B33A1B",
+        "background": "#FAF6EE",
+        "ratio": 5.51,
+        "use": "Accent text on paper"
+      },
+      {
+        "foreground": "#FFFFFF",
+        "background": "#B33A1B",
+        "ratio": 5.94,
+        "use": "Text on vermilion badges"
+      }
+    ]
+  },
+  "tags": [
+    "components",
+    "snippets",
+    "kpi",
+    "pricing"
+  ],
+  "version": "1.0.0"
+}

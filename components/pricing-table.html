@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing Table Component - PitchKit Open</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<style>
+  body { background: var(--paper); color: var(--ink); padding: clamp(var(--space-4), 5vw, var(--space-10)); }
+  main { max-width: 62rem; margin-inline: auto; }
+  h1 { font-size: var(--text-2xl); margin: 0 0 var(--space-2); }
+  .note { color: var(--ink-muted); max-width: 62ch; }
+  .demo { margin-top: var(--space-8); }
+
+  /* ===== Pricing table snippet: copy from here ===== */
+  .pk-pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-4); align-items: stretch; }
+  .pk-plan {
+    background: #FFFFFF; border: 1px solid var(--line); border-radius: var(--radius-lg);
+    padding: var(--space-6); display: flex; flex-direction: column;
+  }
+  .pk-plan--featured { border: 2px solid var(--ink); box-shadow: var(--shadow-card); }
+  .pk-plan__badge {
+    align-self: flex-start; background: var(--accent); color: var(--on-accent);
+    font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 700;
+    letter-spacing: var(--tracking-label); text-transform: uppercase;
+    padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); margin: 0 0 var(--space-4);
+  }
+  .pk-plan__name { margin: 0; font-size: var(--text-lg); }
+  .pk-plan__who { margin: var(--space-1) 0 0; color: var(--ink-muted); font-size: var(--text-sm); }
+  .pk-plan__price { margin: var(--space-5) 0 0; font-size: var(--text-4xl); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .pk-plan__per { color: var(--ink-muted); font-size: var(--text-sm); margin: var(--space-1) 0 0; }
+  .pk-plan ul { margin: var(--space-5) 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+  .pk-plan li { padding-left: 1.4rem; position: relative; }
+  .pk-plan li::before { content: "+"; position: absolute; left: 0; font-weight: 700; color: var(--accent); }
+  .pk-plan__cta {
+    margin-top: auto; text-align: center; text-decoration: none; font-weight: 700;
+    border: 2px solid var(--ink); border-radius: var(--radius-pill); padding: var(--space-3) var(--space-5);
+  }
+  .pk-plan--featured .pk-plan__cta { background: var(--ink); color: var(--paper); }
+  /* ===== Pricing table snippet: copy to here ===== */
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker" style="color: var(--accent)">Component &middot; Sample data</p>
+  <h1>Pricing table</h1>
+  <p class="note">Three tiers maximum, each named for who it fits. The featured plan is marked with a text badge and a heavier border, not colour alone. Prices below are fictional samples.</p>
+
+  <div class="demo">
+    <!-- Snippet markup -->
+    <div class="pk-pricing">
+      <article class="pk-plan">
+        <h2 class="pk-plan__name">Starter</h2>
+        <p class="pk-plan__who">For solo founders testing an idea</p>
+        <p class="pk-plan__price">Sample 0</p>
+        <p class="pk-plan__per">per month, forever</p>
+        <ul>
+          <li>One active project</li>
+          <li>Core templates</li>
+          <li>Community support</li>
+        </ul>
+        <a class="pk-plan__cta" href="#demo">Start free (sample)</a>
+      </article>
+      <article class="pk-plan pk-plan--featured">
+        <p class="pk-plan__badge">Most chosen</p>
+        <h2 class="pk-plan__name">Studio</h2>
+        <p class="pk-plan__who">For freelancers with steady client work</p>
+        <p class="pk-plan__price">Sample 19</p>
+        <p class="pk-plan__per">per month, billed yearly</p>
+        <ul>
+          <li>Unlimited projects</li>
+          <li>Full template library</li>
+          <li>Brand kit and palettes</li>
+          <li>Email support</li>
+        </ul>
+        <a class="pk-plan__cta" href="#demo">Choose Studio (sample)</a>
+      </article>
+      <article class="pk-plan">
+        <h2 class="pk-plan__name">Team</h2>
+        <p class="pk-plan__who">For small teams shipping together</p>
+        <p class="pk-plan__price">Sample 49</p>
+        <p class="pk-plan__per">per seat, per month</p>
+        <ul>
+          <li>Shared workspaces</li>
+          <li>Review and approval flow</li>
+          <li>Priority support</li>
+        </ul>
+        <a class="pk-plan__cta" href="#demo">Choose Team (sample)</a>
+      </article>
+    </div>
+  </div>
+</main>
+</body>
+</html>

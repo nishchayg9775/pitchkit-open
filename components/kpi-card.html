@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPI Card Component - PitchKit Open</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<style>
+  body { background: var(--paper); color: var(--ink); padding: clamp(var(--space-4), 5vw, var(--space-10)); }
+  main { max-width: 56rem; margin-inline: auto; }
+  h1 { font-size: var(--text-2xl); margin: 0 0 var(--space-2); }
+  .note { color: var(--ink-muted); max-width: 62ch; }
+  .demo { margin-top: var(--space-8); display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--space-4); }
+
+  /* ===== KPI card snippet: copy from here ===== */
+  .pk-kpi {
+    background: #FFFFFF; border: 1px solid var(--line); border-top: 3px solid var(--ink);
+    border-radius: var(--radius-md); padding: var(--space-5);
+  }
+  .pk-kpi--accent { border-top-color: var(--accent); }
+  .pk-kpi__label {
+    font-family: var(--font-mono); font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-muted); margin: 0;
+  }
+  .pk-kpi__value {
+    font-size: var(--text-4xl); font-weight: 700; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums; line-height: 1.1; margin: var(--space-2) 0;
+  }
+  .pk-kpi__delta { margin: 0; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+  .pk-kpi__delta strong { color: var(--accent); }
+  .pk-kpi__context { margin: var(--space-1) 0 0; font-size: var(--text-sm); color: var(--ink-muted); }
+  /* ===== KPI card snippet: copy to here ===== */
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker" style="color: var(--accent)">Component &middot; Sample data</p>
+  <h1>KPI card</h1>
+  <p class="note">One metric, its movement, and the context that makes it believable. State the comparison period in words; never rely on an arrow or colour alone to show direction.</p>
+
+  <div class="demo">
+    <!-- Snippet markup -->
+    <article class="pk-kpi pk-kpi--accent">
+      <p class="pk-kpi__label">Monthly recurring revenue</p>
+      <p class="pk-kpi__value">Sample 84,200</p>
+      <p class="pk-kpi__delta"><strong>Up 12%</strong> vs previous month</p>
+      <p class="pk-kpi__context">Fictional figure for layout purposes.</p>
+    </article>
+    <article class="pk-kpi">
+      <p class="pk-kpi__label">Active customers</p>
+      <p class="pk-kpi__value">1,284</p>
+      <p class="pk-kpi__delta"><strong>Up 96</strong> net new this quarter</p>
+      <p class="pk-kpi__context">Sample count, excludes trials.</p>
+    </article>
+    <article class="pk-kpi">
+      <p class="pk-kpi__label">Monthly churn</p>
+      <p class="pk-kpi__value">1.8%</p>
+      <p class="pk-kpi__delta"><strong>Down 0.4 pts</strong> vs previous quarter</p>
+      <p class="pk-kpi__context">Sample rate; lower is better here.</p>
+    </article>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "name": "Product Launch Carousel",
+  "slug": "product-launch",
+  "category": "social-carousel",
+  "description": "Five-slide 4:5 product launch carousel: announcement cover, drawn product visual, benefit with stat, pricing and a single call to action. Night-launch art direction.",
+  "author": "Nishchay Gupta",
+  "license": "MIT",
+  "licenseConfirmed": true,
+  "sampleData": {
+    "fictional": true,
+    "label": "Fictional sample data throughout; replace before real use."
+  },
+  "preview": {
+    "path": "index.html",
+    "slides": 5
+  },
+  "accessibility": {
+    "notes": "Drawn CSS device frame with role=img and a text description instead of a stock photo, single CTA link, print stylesheet one slide per portrait page.",
+    "contrastPairs": [
+      {
+        "foreground": "#F5F2EA",
+        "background": "#101010",
+        "ratio": 17.01,
+        "use": "Body text on black"
+      },
+      {
+        "foreground": "#C8F169",
+        "background": "#101010",
+        "ratio": 14.72,
+        "use": "Accent figures on black"
+      },
+      {
+        "foreground": "#101010",
+        "background": "#C8F169",
+        "ratio": 14.72,
+        "use": "Text on lime badge and button"
+      }
+    ]
+  },
+  "tags": [
+    "product-launch",
+    "carousel",
+    "dark",
+    "4-5"
+  ],
+  "version": "1.0.0"
+}

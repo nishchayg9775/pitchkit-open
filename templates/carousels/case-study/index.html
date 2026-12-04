@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Study / Result Carousel - PitchKit Open</title>
+<meta name="description" content="Accessible HTML/CSS social carousel template for a case study or result story, 4:5 portrait. Fictional sample data.">
+<link rel="stylesheet" href="../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<style>
+  /* Art direction: field report. Cream paper, deep green ink,
+     clay for the before/after tension, serif for the human voice.
+     Contrast: deep green on cream 10.41:1, cream on deep green
+     10.41:1, clay on cream 5.21:1, muted on cream 6.40:1. */
+  :root {
+    --cream: #F4F1E6;
+    --green: #173F2C;
+    --clay: #A34A24;
+    --muted: #4E5A50;
+    --rule: #D8D2BE;
+    --accent: var(--clay);
+  }
+  body { background: #E3DECB; color: var(--green); }
+  .sample-banner { color: #3C463E; }
+  .slide { background: var(--cream); }
+  .slide--dark { background: var(--green); color: var(--cream); }
+  .slide--dark .kicker, .slide--dark .folio { color: var(--cream); }
+  .kicker { color: var(--clay); }
+  .folio { color: var(--muted); }
+  .slide h1, .slide h2 { font-family: var(--font-serif); font-weight: 400; }
+  .slide h1 em, .slide h2 em { font-style: italic; color: var(--clay); }
+  .slide--dark h2 em { color: var(--cream); text-decoration: underline; text-underline-offset: 0.18em; }
+  .lede { color: #2E3B32; }
+  .slide--dark .lede { color: var(--cream); }
+
+  .cover { justify-content: flex-end; }
+  .cover__client {
+    margin-bottom: auto; font-family: var(--font-mono); font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted);
+    display: flex; justify-content: space-between; gap: var(--space-4);
+  }
+  .cover .lede { margin-top: var(--space-4); max-width: 34ch; }
+
+  .before-after { display: grid; gap: var(--space-4); margin-top: var(--space-6); }
+  .ba { border: 1px solid var(--rule); border-radius: var(--radius-md); padding: var(--space-5); background: #FBF9F1; }
+  .ba--after { border: 2px solid var(--green); }
+  .ba__label { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .ba--before .ba__label { color: var(--clay); }
+  .ba--after .ba__label { color: var(--green); font-weight: 700; }
+  .ba__value { font-size: clamp(2rem, 9vw, 3rem); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .ba p { color: #2E3B32; font-size: var(--text-sm); }
+
+  .steps { margin: var(--space-6) 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: var(--space-5); }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-4); align-items: baseline; }
+  .steps li::before {
+    content: counter(step, decimal-leading-zero);
+    font-family: var(--font-serif); font-style: italic; font-size: var(--text-2xl); color: var(--clay);
+  }
+  .steps strong { display: block; font-size: var(--text-lg); }
+  .steps span { color: #2E3B32; }
+
+  .results { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-top: var(--space-6); }
+  .result { border-top: 2px solid var(--cream); padding-top: var(--space-3); }
+  .result strong { display: block; font-size: clamp(2rem, 9vw, 3rem); line-height: 1; font-variant-numeric: tabular-nums; }
+  .result span { font-size: var(--text-sm); }
+
+  blockquote { margin: 0; }
+  blockquote p { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.6rem, 7vw, 2.3rem); line-height: 1.25; }
+  blockquote footer { margin-top: var(--space-5); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+
+  .cta { justify-content: center; }
+  .cta .lede { margin-top: var(--space-4); max-width: 36ch; }
+
+  @page { size: A4 portrait; margin: 0; }
+</style>
+</head>
+<body class="carousel-page">
+<a class="skip-link" href="#carousel">Skip to slides</a>
+<p class="sample-banner">PitchKit Open template &middot; Fictional sample case study &middot; <a href="../../../index.html">Back to gallery</a></p>
+
+<main class="carousel" id="carousel" aria-label="Case study carousel template, six portrait slides">
+
+  <!-- 1 / Cover -->
+  <section class="slide slide--portrait cover" aria-labelledby="case-cover-title">
+    <p class="cover__client"><span>Sample client: Fern Bakery</span><span>Case study</span></p>
+    <p class="kicker">Result story &middot; Fictional</p>
+    <h1 id="case-cover-title">From quiet feed to <em>weekend queues.</em></h1>
+    <p class="lede">A fictional bakery, invented numbers, and a structure you can reuse with real, permissioned results.</p>
+    <div class="slide__foot"><span class="folio">@yourhandle (sample)</span><span class="folio">01 / 06</span></div>
+  </section>
+
+  <!-- 2 / Starting point -->
+  <section class="slide slide--portrait" aria-labelledby="case-before-title">
+    <p class="kicker">Where we started</p>
+    <h2 id="case-before-title">Great bread. <em>Invisible</em> on social.</h2>
+    <div class="before-after">
+      <div class="ba ba--before">
+        <p class="ba__label">Before &middot; Sample</p>
+        <p class="ba__value">2 posts / month</p>
+        <p>Random photos, no schedule, opening hours buried in a highlight from last year.</p>
+      </div>
+      <div class="ba ba--after">
+        <p class="ba__label">Goal &middot; Sample</p>
+        <p class="ba__value">Weekend footfall</p>
+        <p>Not vanity reach: more people through the door on Saturday morning.</p>
+      </div>
+    </div>
+    <div class="slide__foot"><span class="folio">Starting point &middot; Sample</span><span class="folio">02 / 06</span></div>
+  </section>
+
+  <!-- 3 / What changed -->
+  <section class="slide slide--portrait" aria-labelledby="case-steps-title">
+    <p class="kicker">What changed</p>
+    <h2 id="case-steps-title">Three moves, <em>kept simple.</em></h2>
+    <ol class="steps">
+      <li><div><strong>A repeatable template</strong><span>One carousel system the owner could run from a phone in fifteen minutes.</span></div></li>
+      <li><div><strong>Menu-first content</strong><span>Weekend specials posted Thursday, when people plan their Saturday.</span></div></li>
+      <li><div><strong>Proof over polish</strong><span>Real counter photos and sold-out updates instead of stock imagery.</span></div></li>
+    </ol>
+    <div class="slide__foot"><span class="folio">Approach &middot; Sample</span><span class="folio">03 / 06</span></div>
+  </section>
+
+  <!-- 4 / Results -->
+  <section class="slide slide--portrait slide--dark" aria-labelledby="case-results-title">
+    <p class="kicker">Results &middot; Sample numbers</p>
+    <h2 id="case-results-title">Ninety days later, in this <em>fictional</em> story:</h2>
+    <div class="results">
+      <div class="result"><strong>+64%</strong><span>Sample Saturday footfall vs baseline</span></div>
+      <div class="result"><strong>3.1x</strong><span>Sample profile visits from local accounts</span></div>
+      <div class="result"><strong>12 / mo</strong><span>Posts shipped on schedule, sample</span></div>
+      <div class="result"><strong>15 min</strong><span>Owner time per post, sample</span></div>
+    </div>
+    <p class="lede" style="margin-top: var(--space-6)">Always state the baseline, the period, and where the number came from. Invented precision destroys trust.</p>
+    <div class="slide__foot"><span class="folio">Results &middot; Sample</span><span class="folio">04 / 06</span></div>
+  </section>
+
+  <!-- 5 / Quote -->
+  <section class="slide slide--portrait" aria-labelledby="case-quote-title">
+    <p class="kicker">In their words</p>
+    <h2 id="case-quote-title" class="sr-only">Sample client quote</h2>
+    <blockquote>
+      <p>&ldquo;I stopped dreading the Instagram part of the week. The template does the thinking; I just add the bread.&rdquo;</p>
+      <footer>Sample quote &middot; Replace with a real, permissioned quote</footer>
+    </blockquote>
+    <div class="slide__foot"><span class="folio">Quote &middot; Sample</span><span class="folio">05 / 06</span></div>
+  </section>
+
+  <!-- 6 / CTA -->
+  <section class="slide slide--portrait cta" aria-labelledby="case-cta-title">
+    <p class="kicker">Your turn</p>
+    <h2 id="case-cta-title">Want a system like this for <em>your</em> business?</h2>
+    <p class="lede">One clear next step: a comment keyword, a booking link, or a saved post. State what happens after they act.</p>
+    <p class="lede" style="margin-top: var(--space-4)"><strong>Sample CTA:</strong> comment SYSTEM and we will send the starter checklist.</p>
+    <div class="slide__foot"><span class="folio">@yourhandle (sample)</span><span class="folio">06 / 06</span></div>
+  </section>
+
+</main>
+</body>
+</html>

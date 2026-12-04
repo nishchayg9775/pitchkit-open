@@ -1,0 +1,31 @@
+name: Bug report
+description: A template, component or palette renders or behaves incorrectly
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Which file or template?
+      description: Path in the repository, for example templates/carousels/case-study/index.html
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: Steps, browser and viewport size, or print settings if it is a print issue.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshot or details
+      description: Attach a screenshot if you can. Note if this is an accessibility barrier and who it affects.

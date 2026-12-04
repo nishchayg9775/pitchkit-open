@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Educational Tips Carousel - PitchKit Open</title>
+<meta name="description" content="Accessible HTML/CSS social carousel template for educational tips, 4:5 portrait. Fictional sample content.">
+<link rel="stylesheet" href="../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<style>
+  /* Art direction: classroom poster. Mustard and cream, heavy ink
+     borders, oversized numerals, one idea per slide. Contrast:
+     ink on mustard 10.93:1, ink on cream 17.32:1, rust on cream
+     6.90:1, cream on rust 6.90:1. */
+  :root {
+    --mustard: #F2C14E;
+    --cream: #FFF8E7;
+    --ink: #191408;
+    --rust: #9A3412;
+    --accent: var(--rust);
+  }
+  body { background: #EFE3C2; color: var(--ink); }
+  .sample-banner { color: #443A1E; }
+  .slide { background: var(--cream); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+  .slide--mustard { background: var(--mustard); }
+  .slide--rust { background: var(--rust); color: var(--cream); }
+  .kicker { color: var(--rust); font-weight: 700; }
+  .slide--mustard .kicker, .slide--rust .kicker { color: inherit; }
+  .folio { font-weight: 700; }
+  .slide h1, .slide h2 { font-weight: 800; letter-spacing: -0.02em; }
+
+  .tag {
+    display: inline-block; align-self: flex-start;
+    border: 2px solid var(--ink); border-radius: var(--radius-pill);
+    padding: var(--space-1) var(--space-4);
+    font-family: var(--font-mono); font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label); text-transform: uppercase; font-weight: 700;
+    background: var(--cream);
+  }
+  .cover { justify-content: flex-end; }
+  .cover .tag { margin-bottom: auto; }
+  .cover .lede { margin-top: var(--space-4); font-weight: 550; }
+  .swipe {
+    margin-top: var(--space-6); font-family: var(--font-mono);
+    font-size: var(--text-sm); letter-spacing: var(--tracking-label);
+    text-transform: uppercase; font-weight: 700;
+  }
+
+  .tip-no {
+    font-size: clamp(4rem, 16vw, 6.5rem); font-weight: 800; line-height: 0.9;
+    color: var(--mustard);
+    -webkit-text-stroke: 2px var(--ink);
+  }
+  .tip { justify-content: center; }
+  .tip h2 { margin: var(--space-4) 0; }
+  .tip p { font-size: var(--text-lg); max-width: 34ch; }
+  .tip .example {
+    margin-top: var(--space-6); border: 2px solid var(--ink); border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-5); background: #FFFFFF; font-size: var(--text-base);
+  }
+  .tip .example strong { color: var(--rust); }
+
+  .checklist { margin: var(--space-6) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-4); font-size: var(--text-lg); font-weight: 600; }
+  .checklist li { display: flex; gap: var(--space-3); align-items: baseline; }
+  .checklist li::before {
+    content: ""; flex: none; width: 1.1rem; height: 1.1rem;
+    border: 3px solid var(--cream); border-radius: 4px; transform: translateY(0.15rem);
+  }
+
+  @page { size: A4 portrait; margin: 0; }
+</style>
+</head>
+<body class="carousel-page">
+<a class="skip-link" href="#carousel">Skip to slides</a>
+<p class="sample-banner">PitchKit Open template &middot; Sample content &middot; <a href="../../../index.html">Back to gallery</a></p>
+
+<main class="carousel" id="carousel" aria-label="Educational tips carousel template, six portrait slides">
+
+  <!-- 1 / Cover -->
+  <section class="slide slide--portrait slide--mustard cover" aria-labelledby="edu-cover-title">
+    <p class="tag">Design tips &middot; Sample series</p>
+    <p class="kicker">Save this for your next post</p>
+    <h1 id="edu-cover-title">4 type mistakes that make good design look cheap</h1>
+    <p class="lede">Sample educational content. Replace with your topic, keep one promise per cover.</p>
+    <p class="swipe">Swipe to fix them <span aria-hidden="true">&rarr;</span></p>
+    <div class="slide__foot"><span class="folio">@yourhandle (sample)</span><span class="folio">01 / 06</span></div>
+  </section>
+
+  <!-- 2 / Tip 1 -->
+  <section class="slide slide--portrait tip" aria-labelledby="edu-tip1-title">
+    <p class="tip-no" aria-hidden="true">01</p>
+    <h2 id="edu-tip1-title">Everything is the same size</h2>
+    <p>If headline, body and caption compete, nothing wins. Pick one hero size per slide and let the rest support it.</p>
+    <p class="example"><strong>Try this:</strong> headline at least 2.5x your body text. Squint test: the main point should survive.</p>
+    <div class="slide__foot"><span class="folio">Tip 01 &middot; Sample</span><span class="folio">02 / 06</span></div>
+  </section>
+
+  <!-- 3 / Tip 2 -->
+  <section class="slide slide--portrait tip" aria-labelledby="edu-tip2-title">
+    <p class="tip-no" aria-hidden="true">02</p>
+    <h2 id="edu-tip2-title">Centred paragraphs, everywhere</h2>
+    <p>Centre alignment works for short headlines. For anything over two lines, left align so the eye finds each line start.</p>
+    <p class="example"><strong>Try this:</strong> centre the title, left-align the explanation. Notice how much calmer it reads.</p>
+    <div class="slide__foot"><span class="folio">Tip 02 &middot; Sample</span><span class="folio">03 / 06</span></div>
+  </section>
+
+  <!-- 4 / Tip 3 -->
+  <section class="slide slide--portrait tip" aria-labelledby="edu-tip3-title">
+    <p class="tip-no" aria-hidden="true">03</p>
+    <h2 id="edu-tip3-title">Grey text on a busy photo</h2>
+    <p>Low contrast is the fastest way to look amateur, and it locks out readers with low vision.</p>
+    <p class="example"><strong>Try this:</strong> body text at 4.5:1 contrast or better. The palettes in this kit list measured ratios.</p>
+    <div class="slide__foot"><span class="folio">Tip 03 &middot; Sample</span><span class="folio">04 / 06</span></div>
+  </section>
+
+  <!-- 5 / Tip 4 -->
+  <section class="slide slide--portrait tip" aria-labelledby="edu-tip4-title">
+    <p class="tip-no" aria-hidden="true">04</p>
+    <h2 id="edu-tip4-title">Five fonts walk into a post</h2>
+    <p>Every extra typeface is a new voice shouting. Two families, used with discipline, beat five used at random.</p>
+    <p class="example"><strong>Try this:</strong> one display font, one text font, and weights instead of new families.</p>
+    <div class="slide__foot"><span class="folio">Tip 04 &middot; Sample</span><span class="folio">05 / 06</span></div>
+  </section>
+
+  <!-- 6 / Recap + CTA -->
+  <section class="slide slide--portrait slide--rust" aria-labelledby="edu-recap-title">
+    <p class="kicker">Recap</p>
+    <h2 id="edu-recap-title">Before you post, check four things</h2>
+    <ul class="checklist">
+      <li>One hero size per slide</li>
+      <li>Left-aligned body text</li>
+      <li>Contrast at 4.5:1 or better</li>
+      <li>Two font families, maximum</li>
+    </ul>
+    <p class="swipe">Follow @yourhandle for the next sample series</p>
+    <div class="slide__foot"><span class="folio">Recap &middot; Sample</span><span class="folio">06 / 06</span></div>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "name": "Educational Tips Carousel",
+  "slug": "educational-tips",
+  "category": "social-carousel",
+  "description": "Six-slide 4:5 educational carousel: promise cover, four numbered tips with try-this examples, and a checklist recap. Classroom-poster art direction.",
+  "author": "Nishchay Gupta",
+  "license": "MIT",
+  "licenseConfirmed": true,
+  "sampleData": {
+    "fictional": true,
+    "label": "Fictional sample data throughout; replace before real use."
+  },
+  "preview": {
+    "path": "index.html",
+    "slides": 6
+  },
+  "accessibility": {
+    "notes": "One idea per slide with a single heading each, decorative numerals hidden from assistive tech, checklist as a real list, print stylesheet one slide per portrait page.",
+    "contrastPairs": [
+      {
+        "foreground": "#191408",
+        "background": "#F2C14E",
+        "ratio": 10.93,
+        "use": "Cover headline on mustard"
+      },
+      {
+        "foreground": "#191408",
+        "background": "#FFF8E7",
+        "ratio": 17.32,
+        "use": "Body text on cream"
+      },
+      {
+        "foreground": "#FFF8E7",
+        "background": "#9A3412",
+        "ratio": 6.9,
+        "use": "Text on rust recap slide"
+      }
+    ]
+  },
+  "tags": [
+    "education",
+    "tips",
+    "carousel",
+    "4-5"
+  ],
+  "version": "1.0.0"
+}

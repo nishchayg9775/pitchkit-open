@@ -1,0 +1,31 @@
+name: Palette proposal
+description: Propose a new accessible colour palette
+title: "[Palette] "
+labels: ["palette", "enhancement"]
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Who is this palette for?
+      description: The brand type, deck or carousel context it serves, and how it differs from palettes already in the library.
+    validations:
+      required: true
+  - type: textarea
+    id: colours
+    attributes:
+      label: Colours and measured pairs
+      description: Hex values with roles, plus foreground/background pairs and their WCAG contrast ratios. Every text pair must be at least 4.5 to 1.
+      placeholder: |
+        Paper #FAF6EE, Ink #16130E, Accent #B33A1B
+        Ink on Paper 17.19:1, Accent on Paper 5.51:1
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Ratios were computed from the hex values, not estimated
+          required: true
+        - label: Meaning will not be carried by colour alone in usage notes
+          required: true

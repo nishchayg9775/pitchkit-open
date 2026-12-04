@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparison Table Component - PitchKit Open</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<style>
+  body { background: var(--paper); color: var(--ink); padding: clamp(var(--space-4), 5vw, var(--space-10)); }
+  main { max-width: 62rem; margin-inline: auto; }
+  h1 { font-size: var(--text-2xl); margin: 0 0 var(--space-2); }
+  .note { color: var(--ink-muted); max-width: 62ch; }
+  .demo { margin-top: var(--space-8); overflow-x: auto; }
+
+  /* ===== Comparison table snippet: copy from here ===== */
+  .pk-compare { width: 100%; border-collapse: collapse; background: #FFFFFF; min-width: 34rem; }
+  .pk-compare caption { text-align: left; font-weight: 700; padding: var(--space-4); }
+  .pk-compare th, .pk-compare td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); vertical-align: top; }
+  .pk-compare thead th { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; border-bottom: 2px solid var(--ink); }
+  .pk-compare thead th.pk-compare__us { color: var(--accent); }
+  .pk-compare tbody th { font-weight: 600; }
+  .pk-compare td.pk-compare__us { font-weight: 700; background: #FBF3EC; }
+  /* ===== Comparison table snippet: copy to here ===== */
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker" style="color: var(--accent)">Component &middot; Sample data</p>
+  <h1>Comparison table</h1>
+  <p class="note">Compare on criteria the buyer cares about, in words rather than ticks and crosses. A tick alone tells a screen-reader user nothing; &ldquo;Included&rdquo; and &ldquo;Not included&rdquo; do.</p>
+
+  <div class="demo">
+    <!-- Snippet markup -->
+    <table class="pk-compare">
+      <caption>Sample comparison: fictional options, illustrative criteria</caption>
+      <thead>
+        <tr>
+          <th scope="col">Criterion</th>
+          <th scope="col" class="pk-compare__us">This kit (sample)</th>
+          <th scope="col">Blank slides</th>
+          <th scope="col">Hired designer</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Time to first draft</th>
+          <td class="pk-compare__us">Same afternoon</td>
+          <td>Days of layout work</td>
+          <td>Briefing plus revisions</td>
+        </tr>
+        <tr>
+          <th scope="row">Accessibility checks</th>
+          <td class="pk-compare__us">Contrast measured, validator included</td>
+          <td>Manual, if remembered</td>
+          <td>Depends on the brief</td>
+        </tr>
+        <tr>
+          <th scope="row">Editable source</th>
+          <td class="pk-compare__us">Plain HTML and CSS, MIT licensed</td>
+          <td>Yours, unstructured</td>
+          <td>Ask for source files upfront</td>
+        </tr>
+        <tr>
+          <th scope="row">Cost</th>
+          <td class="pk-compare__us">Free</td>
+          <td>Free, plus your hours</td>
+          <td>Professional fees apply</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

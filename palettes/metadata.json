@@ -1,0 +1,47 @@
+{
+  "name": "Accessible Palette Library",
+  "slug": "palettes",
+  "category": "palette",
+  "description": "Twelve colour palettes for decks and carousels with hex values, usage notes and WCAG contrast ratios computed from the hex pairs.",
+  "author": "Nishchay Gupta",
+  "license": "MIT",
+  "licenseConfirmed": true,
+  "sampleData": {
+    "fictional": true,
+    "label": "Fictional sample data throughout; replace before real use."
+  },
+  "preview": {
+    "path": "index.html",
+    "slides": 12
+  },
+  "accessibility": {
+    "notes": "Every listed pair meets WCAG AA for normal text (4.5:1 or better); ratios are stored in palettes.json and recomputed by tools/validate.py on each run.",
+    "contrastPairs": [
+      {
+        "foreground": "#16130E",
+        "background": "#FAF6EE",
+        "ratio": 17.19,
+        "use": "Gallery Paper body text"
+      },
+      {
+        "foreground": "#F2EFE6",
+        "background": "#0C1F22",
+        "ratio": 14.79,
+        "use": "Ledger Deep body text"
+      },
+      {
+        "foreground": "#F5F2EA",
+        "background": "#101010",
+        "ratio": 17.01,
+        "use": "Night Launch body text"
+      }
+    ]
+  },
+  "tags": [
+    "palettes",
+    "colour",
+    "contrast",
+    "accessibility"
+  ],
+  "version": "1.0.0"
+}

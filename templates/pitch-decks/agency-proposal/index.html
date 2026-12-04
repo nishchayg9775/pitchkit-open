@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agency / Freelancer Proposal Deck - PitchKit Open</title>
+<meta name="description" content="Accessible HTML/CSS proposal deck template for agencies and freelancers. Fictional sample data.">
+<link rel="stylesheet" href="../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<style>
+  /* Art direction: editorial proposal. Warm cream paper, serif
+     display type, burgundy used like an editor's pencil, oversized
+     section numerals. Contrast: ink on cream 15.55:1, burgundy on
+     cream 8.89:1, cream on burgundy 8.89:1, muted on cream 6.54:1. */
+  :root {
+    --cream: #F7F1E5;
+    --ink: #1C1917;
+    --burgundy: #7A2230;
+    --muted: #5C554B;
+    --rule: #D9CFBB;
+    --accent: var(--burgundy);
+  }
+  body { background: #E9E0CC; color: var(--ink); }
+  .sample-banner { color: #443E33; }
+  .slide { background: var(--cream); }
+  .slide--dark { background: var(--burgundy); color: var(--cream); }
+  .slide--dark .kicker, .slide--dark .folio { color: var(--cream); }
+  .kicker { color: var(--burgundy); }
+  .folio { color: var(--muted); }
+  .slide h1, .slide h2 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; }
+  .slide h1 em, .slide h2 em { font-style: italic; color: var(--burgundy); }
+  .slide--dark h2 em { color: var(--cream); text-decoration: underline; text-underline-offset: 0.18em; }
+
+  .cover { justify-content: flex-end; }
+  .cover__from {
+    margin-bottom: auto; display: flex; justify-content: space-between; gap: var(--space-4);
+    font-family: var(--font-mono); font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted);
+  }
+  .cover h1 { max-width: 14ch; }
+  .cover .lede { color: #3A352E; max-width: 46ch; margin-top: var(--space-5); }
+
+  .section-no {
+    font-family: var(--font-serif); font-style: italic;
+    font-size: clamp(3rem, 7vw, 5.5rem); line-height: 0.9; color: var(--burgundy);
+  }
+  .split { display: grid; grid-template-columns: 1fr 2.2fr; gap: clamp(var(--space-5), 4vw, var(--space-12)); align-items: start; }
+  @media (max-width: 44rem) { .split { grid-template-columns: 1fr; } }
+  .split p { color: #3A352E; max-width: 56ch; }
+  .split p + p { margin-top: var(--space-4); }
+
+  .deliverables { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(var(--space-4), 3vw, var(--space-8)); }
+  @media (max-width: 44rem) { .deliverables { grid-template-columns: 1fr; } }
+  .deliverable { border-top: 2px solid var(--ink); padding-top: var(--space-4); }
+  .deliverable h3 { margin: 0 0 var(--space-2); font-family: var(--font-serif); font-weight: 400; font-size: var(--text-xl); }
+  .deliverable p { color: #3A352E; font-size: var(--text-sm); }
+  .deliverable .count { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--burgundy); }
+
+  .slide th { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--burgundy); border-bottom: 2px solid var(--ink); }
+  .slide td { border-bottom: 1px solid var(--rule); }
+  .slide tr.total td { font-weight: 700; border-bottom: 0; font-size: var(--text-lg); }
+
+  .timeline { display: grid; gap: 0; }
+  .phase {
+    display: grid; grid-template-columns: 9rem 1fr 1.6fr; gap: var(--space-5);
+    padding: var(--space-4) 0; border-top: 1px solid var(--rule); align-items: baseline;
+  }
+  .phase__when { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--burgundy); }
+  .phase h3 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: var(--text-lg); }
+  .phase p { color: #3A352E; }
+  @media (max-width: 44rem) { .phase { grid-template-columns: 6rem 1fr; } .phase p { grid-column: 2; } }
+
+  blockquote { margin: 0; }
+  blockquote p {
+    font-family: var(--font-serif); font-style: italic;
+    font-size: clamp(1.5rem, 3.4vw, 2.4rem); line-height: 1.25; max-width: 26ch;
+  }
+  blockquote footer { margin-top: var(--space-5); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+
+  .next-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); margin-top: var(--space-8); }
+  @media (max-width: 44rem) { .next-steps { grid-template-columns: 1fr; } }
+  .next-steps div { border-top: 1px solid rgb(247 241 229 / 0.45); padding-top: var(--space-3); }
+  .next-steps strong { display: block; font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: var(--text-xl); margin-bottom: var(--space-1); }
+  .next-steps span { font-size: var(--text-sm); }
+
+  @page { size: A4 landscape; margin: 0; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#deck">Skip to slides</a>
+<p class="sample-banner">PitchKit Open template &middot; Fictional sample data throughout &middot; <a href="../../../index.html">Back to gallery</a></p>
+
+<main class="deck" id="deck" aria-label="Agency and freelancer proposal deck template, six slides">
+
+  <!-- 1 / Cover -->
+  <section class="slide cover" aria-labelledby="agency-cover-title">
+    <p class="cover__from"><span>Studio Fieldnote (sample studio)</span><span>Proposal &middot; Sample client</span></p>
+    <p class="kicker">Brand and campaign proposal</p>
+    <h1 id="agency-cover-title">A launch identity your team can <em>actually run.</em></h1>
+    <p class="lede">Prepared for a fictional client by a fictional studio. Swap in the outcome your client asked for, in their words where you can.</p>
+    <div class="slide__foot"><span class="folio">Fictional sample data</span><span class="folio">01 / 06</span></div>
+  </section>
+
+  <!-- 2 / Understanding -->
+  <section class="slide" aria-labelledby="agency-understand-title">
+    <div class="split">
+      <p class="section-no" aria-hidden="true">01</p>
+      <div>
+        <p class="kicker">What we heard</p>
+        <h2 id="agency-understand-title">Good product, <em>invisible</em> marketing.</h2>
+        <p style="margin-top: var(--space-5)">In this sample brief, the client ships a solid product but every campaign starts from a blank page. The sales team rebuilds slides weekly, social posts look like five different companies, and launch dates slip because design is the bottleneck.</p>
+        <p>The fix is not more one-off creatives. It is a small, documented system the in-house team can operate without us.</p>
+      </div>
+    </div>
+    <div class="slide__foot"><span class="folio">Understanding &middot; Sample data</span><span class="folio">02 / 06</span></div>
+  </section>
+
+  <!-- 3 / Deliverables -->
+  <section class="slide" aria-labelledby="agency-deliver-title">
+    <div class="slide__head">
+      <p class="kicker">What you receive</p>
+      <h2 id="agency-deliver-title">Three deliverables, <em>no filler.</em></h2>
+    </div>
+    <div class="deliverables">
+      <div class="deliverable">
+        <p class="count">Deliverable A</p>
+        <h3>Identity refresh</h3>
+        <p>Logo refinement, colour and type system with measured contrast ratios, and a one-page usage sheet your team will actually open.</p>
+      </div>
+      <div class="deliverable">
+        <p class="count">Deliverable B</p>
+        <h3>Template kit</h3>
+        <p>Pitch deck, social carousel and one-pager templates in editable files, with worked examples using your real content.</p>
+      </div>
+      <div class="deliverable">
+        <p class="count">Deliverable C</p>
+        <h3>Launch campaign</h3>
+        <p>Six campaign creatives across static and carousel formats, plus the source files and a handover session for your team.</p>
+      </div>
+    </div>
+    <div class="slide__foot"><span class="folio">Deliverables &middot; Sample data</span><span class="folio">03 / 06</span></div>
+  </section>
+
+  <!-- 4 / Process and timeline -->
+  <section class="slide" aria-labelledby="agency-process-title">
+    <div class="slide__head">
+      <p class="kicker">Process</p>
+      <h2 id="agency-process-title">Four weeks, <em>two decision points.</em></h2>
+    </div>
+    <div class="timeline">
+      <div class="phase">
+        <span class="phase__when">Week 1</span>
+        <h3>Direction</h3>
+        <p>Two visual directions on real content. You pick one; we do not present twelve.</p>
+      </div>
+      <div class="phase">
+        <span class="phase__when">Weeks 2&ndash;3</span>
+        <h3>Build</h3>
+        <p>Identity system and template kit, reviewed in one working session per week.</p>
+      </div>
+      <div class="phase">
+        <span class="phase__when">Week 4</span>
+        <h3>Launch kit</h3>
+        <p>Campaign creatives, source files, usage sheet and team handover.</p>
+      </div>
+    </div>
+    <div class="slide__foot"><span class="folio">Process &middot; Sample data</span><span class="folio">04 / 06</span></div>
+  </section>
+
+  <!-- 5 / Investment -->
+  <section class="slide" aria-labelledby="agency-price-title">
+    <div class="slide__head">
+      <p class="kicker">Investment</p>
+      <h2 id="agency-price-title">Fixed fee, <em>stated plainly.</em></h2>
+    </div>
+    <table>
+      <caption class="sr-only">Fictional sample pricing for the proposal</caption>
+      <thead>
+        <tr><th scope="col">Item</th><th scope="col">Includes</th><th scope="col" class="num">Sample fee</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Identity refresh</strong></td><td>System, usage sheet, two revision rounds</td><td class="num">Sample 1,800</td></tr>
+        <tr><td><strong>Template kit</strong></td><td>Deck, carousel, one-pager, worked examples</td><td class="num">Sample 1,200</td></tr>
+        <tr><td><strong>Launch campaign</strong></td><td>Six creatives, sources, handover session</td><td class="num">Sample 1,500</td></tr>
+        <tr class="total"><td colspan="2">Total, sample currency</td><td class="num">Sample 4,500</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top: var(--space-4); color: var(--muted); font-size: var(--text-sm)">Sample terms: 50% to book, 50% on delivery. Replace with your own currency, taxes and payment terms.</p>
+    <div class="slide__foot"><span class="folio">Investment &middot; Sample data</span><span class="folio">05 / 06</span></div>
+  </section>
+
+  <!-- 6 / Proof and next step -->
+  <section class="slide slide--dark" aria-labelledby="agency-next-title">
+    <p class="kicker">Next step</p>
+    <h2 id="agency-next-title" class="sr-only">Client words and next steps</h2>
+    <blockquote>
+      <p>&ldquo;They handed over a system, not a folder of pictures. Our team ships campaigns without waiting on anyone now.&rdquo;</p>
+      <footer>Sample testimonial &middot; Replace with a real, permissioned quote</footer>
+    </blockquote>
+    <div class="next-steps">
+      <div><strong>Reply</strong><span>Confirm the scope or tell us what to cut.</span></div>
+      <div><strong>Book</strong><span>We hold a start date for five working days.</span></div>
+      <div><strong>Begin</strong><span>Kickoff call and content request in week one.</span></div>
+    </div>
+    <div class="slide__foot"><span class="folio">Next step &middot; Sample data</span><span class="folio">06 / 06</span></div>
+  </section>
+
+</main>
+</body>
+</html>

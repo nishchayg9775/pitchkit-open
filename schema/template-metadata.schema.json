@@ -1,0 +1,150 @@
+{
+  "$id": "pitchkit-open/template-metadata.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Metadata every PitchKit Open template, component pack and palette set must ship. Validated by tools/validate.py (stdlib only, no network).",
+  "properties": {
+    "accessibility": {
+      "additionalProperties": false,
+      "properties": {
+        "contrastPairs": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "background": {
+                "pattern": "^#[0-9A-Fa-f]{6}$",
+                "type": "string"
+              },
+              "foreground": {
+                "pattern": "^#[0-9A-Fa-f]{6}$",
+                "type": "string"
+              },
+              "ratio": {
+                "minimum": 4.5,
+                "type": "number"
+              },
+              "use": {
+                "minLength": 3,
+                "type": "string"
+              }
+            },
+            "required": [
+              "foreground",
+              "background",
+              "ratio",
+              "use"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "notes": {
+          "minLength": 20,
+          "type": "string"
+        }
+      },
+      "required": [
+        "notes",
+        "contrastPairs"
+      ],
+      "type": "object"
+    },
+    "author": {
+      "minLength": 2,
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "pitch-deck",
+        "social-carousel",
+        "component",
+        "palette"
+      ],
+      "type": "string"
+    },
+    "description": {
+      "minLength": 20,
+      "type": "string"
+    },
+    "license": {
+      "const": "MIT",
+      "type": "string"
+    },
+    "licenseConfirmed": {
+      "const": true,
+      "description": "Contributor attests the work is original or they hold rights to license it under MIT. See CONTRIBUTING.md.",
+      "type": "boolean"
+    },
+    "name": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "preview": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "slides": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "sampleData": {
+      "additionalProperties": false,
+      "properties": {
+        "fictional": {
+          "type": "boolean"
+        },
+        "label": {
+          "minLength": 5,
+          "type": "string"
+        }
+      },
+      "required": [
+        "fictional",
+        "label"
+      ],
+      "type": "object"
+    },
+    "slug": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "tags": {
+      "items": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "version": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "slug",
+    "category",
+    "description",
+    "author",
+    "license",
+    "licenseConfirmed",
+    "sampleData",
+    "preview",
+    "accessibility",
+    "tags",
+    "version"
+  ],
+  "title": "PitchKit Open template metadata",
+  "type": "object"
+}

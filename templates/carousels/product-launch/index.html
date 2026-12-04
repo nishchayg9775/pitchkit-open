@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Launch Carousel - PitchKit Open</title>
+<meta name="description" content="Accessible HTML/CSS social carousel template for a product launch, 4:5 portrait. Fictional sample product.">
+<link rel="stylesheet" href="../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<style>
+  /* Art direction: night launch. Near-black slides, off-white type,
+     one acid-lime signal colour, product shown as a drawn CSS
+     device frame instead of a stock photo. Contrast: off-white on
+     black 17.01:1, lime on black 14.72:1, black on lime 14.72:1,
+     muted on black 10.94:1. */
+  :root {
+    --black: #101010;
+    --offwhite: #F5F2EA;
+    --lime: #C8F169;
+    --muted: #C9C4B8;
+    --line: #333333;
+    --accent: var(--lime);
+  }
+  body { background: #26261F; color: var(--offwhite); }
+  .sample-banner { color: #E8E2D2; }
+  .slide { background: var(--black); border: 1px solid var(--line); }
+  .kicker { color: var(--lime); }
+  .folio { color: var(--muted); }
+  .slide h1, .slide h2 { font-weight: 700; }
+  .lede { color: var(--muted); }
+
+  .cover { justify-content: flex-end; }
+  .cover__badge {
+    margin-bottom: auto; align-self: flex-start;
+    background: var(--lime); color: var(--black);
+    font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 700;
+    letter-spacing: var(--tracking-label); text-transform: uppercase;
+    padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill);
+  }
+  .cover h1 { max-width: 11ch; }
+  .cover h1 em { font-style: normal; color: var(--lime); }
+  .cover .lede { margin-top: var(--space-4); max-width: 34ch; }
+
+  /* Drawn product frame: replace the inner screen with your own
+     screenshot (with alt text) or keep the abstract UI blocks. */
+  .device {
+    border: 2px solid var(--offwhite); border-radius: 1.6rem;
+    padding: var(--space-4); margin: var(--space-6) auto 0; max-width: 19rem; width: 100%;
+  }
+  .device__screen { display: grid; gap: var(--space-3); }
+  .device__bar { height: 0.65rem; border-radius: var(--radius-pill); background: var(--line); }
+  .device__bar--lime { background: var(--lime); width: 62%; }
+  .device__bar--short { width: 44%; }
+  .device__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .device__card { border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-3); }
+  .device__card strong { display: block; font-size: var(--text-xl); font-variant-numeric: tabular-nums; }
+  .device__card span { color: var(--muted); font-size: var(--text-xs); font-family: var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+
+  .feature { justify-content: center; }
+  .feature h2 { margin: var(--space-3) 0 var(--space-4); }
+  .feature p { color: var(--muted); font-size: var(--text-lg); max-width: 34ch; }
+  .feature__stat { margin-top: var(--space-8); border-top: 2px solid var(--lime); padding-top: var(--space-4); }
+  .feature__stat strong { display: block; font-size: clamp(2.4rem, 10vw, 3.6rem); line-height: 1; color: var(--lime); font-variant-numeric: tabular-nums; }
+  .feature__stat span { color: var(--muted); }
+
+  .price-card { border: 2px solid var(--lime); border-radius: var(--radius-lg); padding: var(--space-6); margin-top: var(--space-6); }
+  .price-card__amount { font-size: clamp(2.6rem, 11vw, 4rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .price-card ul { margin: var(--space-5) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); color: var(--muted); }
+  .price-card li::before { content: "+ "; color: var(--lime); font-weight: 700; }
+
+  .cta { justify-content: center; text-align: left; }
+  .cta__button {
+    display: inline-block; margin-top: var(--space-6);
+    background: var(--lime); color: var(--black); font-weight: 700;
+    padding: var(--space-4) var(--space-8); border-radius: var(--radius-pill);
+    text-decoration: none; font-size: var(--text-lg);
+  }
+
+  @page { size: A4 portrait; margin: 0; }
+</style>
+</head>
+<body class="carousel-page">
+<a class="skip-link" href="#carousel">Skip to slides</a>
+<p class="sample-banner">PitchKit Open template &middot; Fictional sample product &middot; <a href="../../../index.html">Back to gallery</a></p>
+
+<main class="carousel" id="carousel" aria-label="Product launch carousel template, five portrait slides">
+
+  <!-- 1 / Cover -->
+  <section class="slide slide--portrait cover" aria-labelledby="launch-cover-title">
+    <p class="cover__badge">New &middot; Sample launch</p>
+    <p class="kicker">Introducing Loopboard (fictional)</p>
+    <h1 id="launch-cover-title">Your week, <em>on one board.</em></h1>
+    <p class="lede">A fictional planning app used to demonstrate this template. One promise, one product, no feature list on the cover.</p>
+    <div class="slide__foot"><span class="folio">@yourhandle (sample)</span><span class="folio">01 / 05</span></div>
+  </section>
+
+  <!-- 2 / Product visual -->
+  <section class="slide slide--portrait" aria-labelledby="launch-visual-title">
+    <p class="kicker">Meet the board</p>
+    <h2 id="launch-visual-title">Everything due this week, nothing else.</h2>
+    <div class="device" role="img" aria-label="Abstract illustration of the fictional Loopboard app showing two sample counts: 12 tasks due and 3 deadlines.">
+      <div class="device__screen" aria-hidden="true">
+        <div class="device__bar device__bar--lime"></div>
+        <div class="device__bar device__bar--short"></div>
+        <div class="device__row">
+          <div class="device__card"><strong>12</strong><span>Tasks due</span></div>
+          <div class="device__card"><strong>3</strong><span>Deadlines</span></div>
+        </div>
+        <div class="device__bar"></div>
+        <div class="device__bar device__bar--short"></div>
+      </div>
+    </div>
+    <p class="lede" style="margin-top: var(--space-5)">Drawn placeholder UI. Swap in a real screenshot with descriptive alt text when you adapt this slide.</p>
+    <div class="slide__foot"><span class="folio">Product &middot; Sample</span><span class="folio">02 / 05</span></div>
+  </section>
+
+  <!-- 3 / Feature -->
+  <section class="slide slide--portrait feature" aria-labelledby="launch-feature-title">
+    <p class="kicker">Why it matters</p>
+    <h2 id="launch-feature-title">Planning takes minutes, not a Sunday evening.</h2>
+    <p>Drag tasks into the week, see overload before it happens, and let the board reshuffle what slips.</p>
+    <p class="feature__stat"><strong>Sample 38 min</strong><span>saved per week in fictional beta feedback. Replace with measured, permissioned data.</span></p>
+    <div class="slide__foot"><span class="folio">Feature &middot; Sample</span><span class="folio">03 / 05</span></div>
+  </section>
+
+  <!-- 4 / Price -->
+  <section class="slide slide--portrait" aria-labelledby="launch-price-title">
+    <p class="kicker">Pricing</p>
+    <h2 id="launch-price-title">Free to start. Honest to upgrade.</h2>
+    <div class="price-card">
+      <p class="price-card__amount">Sample 0</p>
+      <p class="lede" style="margin-top: var(--space-2)">per month for the starter board</p>
+      <ul>
+        <li>Unlimited personal boards</li>
+        <li>Weekly planning view</li>
+        <li>Reminders that respect focus time</li>
+      </ul>
+    </div>
+    <div class="slide__foot"><span class="folio">Pricing &middot; Sample</span><span class="folio">04 / 05</span></div>
+  </section>
+
+  <!-- 5 / CTA -->
+  <section class="slide slide--portrait cta" aria-labelledby="launch-cta-title">
+    <p class="kicker">Launch week</p>
+    <h2 id="launch-cta-title">Try the sample board this week.</h2>
+    <p class="lede" style="margin-top: var(--space-4)">End on one action. Link in bio, comment keyword, or save-for-later: pick one, not all three.</p>
+    <p><a class="cta__button" href="#carousel">Sample call to action</a></p>
+    <div class="slide__foot"><span class="folio">@yourhandle (sample)</span><span class="folio">05 / 05</span></div>
+  </section>
+
+</main>
+</body>
+</html>
