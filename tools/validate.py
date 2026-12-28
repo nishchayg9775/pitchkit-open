@@ -246,6 +246,7 @@ class PageAudit(HTMLParser):
         self.ids = []
         self.links = []
         self.images_without_alt = 0
+        self.unmarked_empty_alt = 0
         self.iframes_without_title = 0
         self.has_title = False
         self._in_title = False
@@ -259,8 +260,14 @@ class PageAudit(HTMLParser):
             self.headings.append(int(tag[1]))
         elif tag == "title":
             self._in_title = True
-        elif tag == "img" and "alt" not in attr:
-            self.images_without_alt += 1
+        elif tag == "img":
+            if "alt" not in attr:
+                self.images_without_alt += 1
+            elif not (attr["alt"] or "").strip():
+                hidden = (attr.get("aria-hidden") or "").strip().lower() == "true"
+                presentation = (attr.get("role") or "").strip().lower() == "presentation"
+                if not (hidden or presentation):
+                    self.unmarked_empty_alt += 1
         elif tag == "iframe" and not attr.get("title"):
             self.iframes_without_title += 1
         if "id" in attr:
@@ -312,6 +319,9 @@ for path in html_files:
         previous = level
     check(audit.images_without_alt == 0,
           f"{rel}: {audit.images_without_alt} <img> element(s) without alt")
+    check(audit.unmarked_empty_alt == 0,
+          f'{rel}: {audit.unmarked_empty_alt} <img> element(s) with empty alt '
+          'need aria-hidden="true" or role="presentation"')
     check(audit.iframes_without_title == 0,
           f"{rel}: {audit.iframes_without_title} <iframe> element(s) without title")
     check(len(audit.ids) == len(set(audit.ids)), f"{rel}: duplicate id attributes")
